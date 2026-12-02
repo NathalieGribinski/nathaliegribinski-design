@@ -31,6 +31,35 @@
   var stage = box.querySelector('.lb-stage'), big = box.querySelector('.lb-img'), frame = box.querySelector('.lb-frame');
   var count = box.querySelector('.lb-count'), i = 0, last = null;
 
+  // All pictures of a page open at the same size: each is shown with the same area
+  // as the smallest one, so a big picture never looks bigger than its neighbours.
+  var dims = imgs.map(function () { return null; });
+  imgs.forEach(function (im, n) {
+    if (im.closest('.fit-contain')) return; // the logo keeps its own white square
+    var pre = new Image();
+    pre.onload = function () {
+      dims[n] = [pre.naturalWidth, pre.naturalHeight];
+      if (!box.hidden && n === i) fitSize();
+    };
+    pre.dataset.src = im.getAttribute('data-full') || im.currentSrc || im.src;
+    im._pre = pre;
+  });
+  function preload() {
+    imgs.forEach(function (im) { if (im._pre && !im._pre.src) im._pre.src = im._pre.dataset.src; });
+  }
+  function fitSize() {
+    if (box.classList.contains('lb-logo') || !dims[i]) return;
+    var cs = getComputedStyle(stage);
+    var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    function fitted(d) { var f = Math.min(1, W / d[0], H / d[1]); return [d[0] * f, d[1] * f]; }
+    var smallest = Infinity;
+    dims.forEach(function (d) { if (d) { var s = fitted(d); smallest = Math.min(smallest, s[0] * s[1]); } });
+    var mine = fitted(dims[i]);
+    var k = Math.min(1, Math.sqrt(smallest / (mine[0] * mine[1])));
+    big.style.width = Math.round(mine[0] * k) + 'px';
+  }
+
   function show(n) {
     i = (n + imgs.length) % imgs.length;
     var src = imgs[i];
@@ -39,11 +68,13 @@
     box.classList.toggle('lb-logo', !!src.closest('.fit-contain'));
     box.classList.remove('zoomed', 'no-zoom');
     big.style.width = frame.style.width = frame.style.height = '';
+    fitSize();
     count.textContent = imgs.length > 1 ? (i + 1) + ' / ' + imgs.length : '';
     box.querySelector('.lb-prev').hidden = box.querySelector('.lb-next').hidden = imgs.length < 2;
   }
   function open(n) {
     last = document.activeElement;
+    preload();
     show(n);
     box.hidden = false;
     document.documentElement.classList.add('lb-open');
@@ -66,6 +97,7 @@
     if (logo) frame.style.width = frame.style.height = on ? (r.width * scale) + 'px' : '';
     else big.style.width = on ? (r.width * scale) + 'px' : '';
     box.classList.toggle('zoomed', on);
+    if (!on) fitSize();
     if (on) {
       stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
       stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2;
