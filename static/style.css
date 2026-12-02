@@ -319,3 +319,18 @@ p { margin: 0 0 1em; }
   .shot img { max-height: max(400px, calc(100vh - 380px)); }
   .shot.fit-contain { width: min(100%, 640px, max(380px, calc(100vh - 380px))); }
 }
+
+/* Desktop: first picture starts level with the gray intro line under the title */
+@media (min-width: 981px) {
+  .project-body { grid-template-rows: auto auto auto auto 1fr; }
+  .ph-top { display: contents; }
+  .ph-top > * { grid-column: 1; }
+  .ph-top .crumbs { grid-row: 1; }
+  .ph-top .eyebrow { grid-row: 2; }
+  .ph-top h1 { grid-row: 3; }
+  .ph-top .lead { grid-row: 4; margin-top: 0; }
+  .project-text { grid-row: 5; }
+  .shots { grid-row: 4 / span 2; }
+  .shot img { max-height: max(420px, calc(100vh - 330px)); }
+  .shot.fit-contain { width: min(100%, 640px, max(400px, calc(100vh - 330px))); }
+}
