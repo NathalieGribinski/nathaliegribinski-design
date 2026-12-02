@@ -334,3 +334,8 @@ p { margin: 0 0 1em; }
   .shot img { max-height: max(420px, calc(100vh - 330px)); }
   .shot.fit-contain { width: min(100%, 640px, max(400px, calc(100vh - 330px))); }
 }
+
+/* Project pages: body text and Industry / Work values 15% smaller */
+.project-text .meta dd,
+.project-text p,
+.project-text li { font-size: 15.3px; }
