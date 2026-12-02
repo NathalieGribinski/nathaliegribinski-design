@@ -510,3 +510,21 @@ html.lb-open { overflow: hidden; }
 .quote figcaption span { color: #4f4842; }
 .masonry { column-gap: 48px; }
 .grid.quotes { gap: 48px; }
+
+/* ===== One type scale everywhere =====
+   Gray intro lines match the project pages' intro; body text matches project body text. */
+:root { --lead-fs: clamp(1rem, 1.62vw, 1.17rem); }
+.lead, .ph-top .lead, .contact-text .lead { font-size: var(--lead-fs); line-height: 1.3; }
+.project-body, .contact { --lead-fs: clamp(1rem, 1.62vw, 1.17rem); }
+main p:not(.lead):not(.eyebrow):not(.crumbs):not(.small):not(.flip-hint):not(.lb-count),
+main li, main dd { font-size: 13.8px; line-height: 1.5; }
+/* quotes keep their own sizes */
+.quote blockquote p { font-size: 1.02rem; line-height: 1.55; }
+.quote-large blockquote p { font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.55; }
+/* contact box: cap top of a 1.3 line is 0.65em - 0.3525em = 0.2975em below the line top */
+@media (min-width: 981px) {
+  .contact-text .lead { line-height: 1.3; }
+  .contact .form { margin-top: calc(var(--lead-fs) * 0.2975); }
+}
+.small { font-size: 12.5px; line-height: 1.5; }
+main .btn:not(.btn-small) { font-size: 17px; }
