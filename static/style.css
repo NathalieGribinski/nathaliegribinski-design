@@ -613,3 +613,6 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* logos: same optical size in every white square (width set per logo by the build) */
 .card-img.fit-contain img[style], .shot.fit-contain img[style] { height: auto; max-width: none; max-height: none; }
+
+/* project titles under the grid pictures: 15% smaller */
+.card-text h3 { font-size: .98rem; }
