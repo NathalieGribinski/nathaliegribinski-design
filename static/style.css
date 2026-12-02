@@ -630,3 +630,6 @@ main p:has(> .btn) { margin-top: 32px; }
 .brand span { font-size: 14.3px; }
 .nav .btn-small { font-size: 12.25px; }
 @media (max-width: 980px) { .nav a:not(.btn) { font-size: 14.45px; } .brand span { font-size: 13.6px; } }
+
+/* home page Sofitel picture: same 7px orange strip as the testimonials and the About photo */
+.hero-art img { border-left: 7px solid var(--accent-bright); }
