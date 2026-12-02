@@ -633,3 +633,9 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* home page Sofitel picture: same 7px orange strip as the testimonials and the About photo */
 .hero-art img { border-left: 7px solid var(--accent-bright); }
+
+/* "Start a project" lands on the form: keep it clear of the sticky menu, and flash its border */
+
+#start { scroll-margin-top: 96px; }
+#start.flash { animation: formflash 1.4s ease; }
+@keyframes formflash { 0%, 40% { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bright); } 100% { box-shadow: 0 0 0 0 transparent; } }

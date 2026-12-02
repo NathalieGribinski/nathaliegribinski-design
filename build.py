@@ -166,7 +166,7 @@ def page(title, body, root, description=None, current="", path="", image=None, e
       <img src="{img_url(site['mark']['src'], root, 100)}" alt="" width="36" height="36">
       <span>{e(site['name'])}</span>
     </a>
-    <nav class="nav" aria-label="Main">{nav}<a class="btn btn-small" href="{link(root, 'contact/')}">Start a project</a></nav>
+    <nav class="nav" aria-label="Main">{nav}<a class="btn btn-small" href="{link(root, 'contact/#start')}">Start a project</a></nav>
   </div>
 </header>
 <main id="main">
@@ -217,7 +217,7 @@ def cta(root):
   <div class="wrap cta-inner">
     <h2>Have a project in mind?</h2>
     <p>I'd love to hear what you're working on.</p>
-    <a class="btn" href="{link(root, 'contact/')}">Start a project</a>
+    <a class="btn" href="{link(root, 'contact/#start')}">Start a project</a>
   </div>
 </section>"""
 
@@ -247,7 +247,7 @@ def build_home():
     <p class="lead">{e(h['intro'])}</p>
     <div class="actions">
       <a class="btn" href="{link(root, 'work/')}">See my work</a>
-      <a class="btn btn-ghost" href="{link(root, 'contact/')}">Start a project</a>
+      <a class="btn btn-ghost" href="{link(root, 'contact/#start')}">Start a project</a>
     </div>
     </div>
     <a class="hero-art" href="{link(root, h['image']['link'])}">
@@ -398,7 +398,7 @@ def build_about():
       <p class="lead">{e(a['lead'])}</p>
       <div class="about-more">
       {''.join(f'<p>{e(t)}</p>' for t in a['body'])}
-      <p><a class="btn" href="{link(root, 'contact/')}">Start a project</a></p>
+      <p><a class="btn" href="{link(root, 'contact/#start')}">Start a project</a></p>
       </div>
     </div>
     <img class="portrait" src="{img_url(a['portrait']['src'], root, 1000)}" alt="{e(a['portrait']['alt'])}">
@@ -437,7 +437,7 @@ def build_contact():
         <p>Based in {e(site['location'])}, working with clients anywhere.</p>
       </div>
     </div>
-    <form class="form" id="project-form" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">
+    <form class="form" id="start" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">
       <h2>Tell me about your project</h2>
       <div class="row">
         <label>Your name<input name="name" autocomplete="name" required></label>
@@ -456,11 +456,25 @@ def build_contact():
       <p class="small">This opens your email app with your message ready to send. You can also write to <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>{booking}, or connect on <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>.</p>
     </form>
     <script>
-    document.getElementById('project-form').addEventListener('submit', function (ev) {{
+    // "Start a project" (top menu and buttons) lands here: bring the form into view and put the cursor in it
+    function startHere() {{
+      if (location.hash !== '#start') return;
+      var f = document.getElementById('start');
+      f.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+      f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+      setTimeout(function () {{ f.querySelector('[name=name]').focus({{ preventScroll: true }}); }}, 400);
+    }}
+    window.addEventListener('hashchange', startHere);
+    startHere();
+    // clicking it again while already here still brings back the form
+    document.querySelectorAll('a[href$="#start"]').forEach(function (a) {{
+      a.addEventListener('click', function (ev) {{ if (location.hash === '#start') {{ ev.preventDefault(); startHere(); }} }});
+    }});
+    document.getElementById('start').addEventListener('submit', function (ev) {{
       ev.preventDefault();
       var f = ev.target, v = function (n) {{ return f.elements[n].value.trim(); }};
-      var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nProject: ' + v('type') +
-                 '\nTiming: ' + (v('when') || '-') + '\n\n' + v('message');
+      var body = 'Name: ' + v('name') + '\\nEmail: ' + v('email') + '\\nProject: ' + v('type') +
+                 '\\nTiming: ' + (v('when') || '-') + '\\n\\n' + v('message');
       location.href = 'mailto:{e(site['email'])}?subject=' + encodeURIComponent('New project: ' + v('type')) +
                       '&body=' + encodeURIComponent(body);
     }});
