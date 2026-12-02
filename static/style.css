@@ -214,3 +214,32 @@ p { margin: 0 0 1em; }
 .hero-art img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--tint); margin-bottom: 10px; }
 .hero-art:hover span { color: var(--accent); }
 @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } .hero-art { max-width: 420px; } }
+
+/* Pictures: every picture shown whole, in frames of the same size */
+.project-body { grid-template-columns: minmax(280px, 1fr) 1.6fr; }
+.project-text { position: static; }
+.project-head { margin: 16px 0 32px; }
+.project-head h1 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.shot { display: flex; align-items: center; justify-content: center; height: min(calc(100vh - 120px), 760px); background: var(--tint); padding: 24px; }
+.shot img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.shot.fit-contain { height: min(calc(100vh - 120px), 460px); padding: 48px; }
+.shot.fit-contain img { padding: 0; max-width: 70%; max-height: 80%; }
+/* Grid thumbnails: whole picture, no cropping */
+.card-img { background: var(--tint); }
+.card-img img { object-fit: contain; padding: 6%; }
+.card-img.fit-contain img { padding: 16%; }
+@media (max-width: 980px) {
+  .shot { height: auto; max-height: none; padding: 16px; }
+  .shot img { max-height: 75vh; }
+  .shot.fit-contain { height: auto; padding: 32px; }
+  .shot.fit-contain img { max-height: 280px; }
+}
+/* Phone and tablet: title, then the pictures, then the story */
+@media (max-width: 980px) {
+  .project-body { display: flex; flex-direction: column; gap: 24px; }
+  .project-text { display: contents; }
+  .project-text > * { order: 3; max-width: 720px; }
+  .project-text > .crumbs { order: 0; margin-bottom: 0; }
+  .project-text > .project-head { order: 1; margin: 0; }
+  .shots { order: 2; }
+}

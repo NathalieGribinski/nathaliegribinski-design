@@ -260,15 +260,17 @@ def build_projects():
         rel = f'<p class="related">Related: <a href="{link(root, "work/" + related["slug"] + "/")}">{e(related["title"])}</a></p>' if related else ""
         body = f"""<article class="project{' case-study' if p.get('case_study') else ''}">
   <div class="wrap">
-    <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a></p>
-    <header class="project-head">
-      <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
-      <h1>{e(p['title'])}</h1>
-      <p class="lead">{e(p['summary'])}</p>
-      <dl class="meta"><div><dt>Industry</dt><dd>{e(p['industry'])}</dd></div><div><dt>Work</dt><dd>{e(p['deliverable'])}</dd></div></dl>
-    </header>
     <div class="project-body">
-      <div class="project-text">{text}{extra}{rel}</div>
+      <div class="project-text">
+        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a></p>
+        <header class="project-head">
+          <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
+          <h1>{e(p['title'])}</h1>
+          <p class="lead">{e(p['summary'])}</p>
+          <dl class="meta"><div><dt>Industry</dt><dd>{e(p['industry'])}</dd></div><div><dt>Work</dt><dd>{e(p['deliverable'])}</dd></div></dl>
+        </header>
+        {text}{extra}{rel}
+      </div>
       <div class="shots">{imgs}</div>
     </div>
     {q}
