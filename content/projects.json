@@ -248,7 +248,7 @@
       "title": "Magic Studio",
       "deliverable": "Logo design",
       "industry": "Advertising agency",
-      "thumb": {"src": "b66294d3-12d6-4694-aa54-1fa5cd229386/Artboard+10.png", "fit": "contain"},
+      "thumb": {"src": "4fd3ce73-local/magic-studio-logo.png", "fit": "contain"},
       "summary": "One red dot shared by two words.",
       "sections": [
         {"heading": "The client", "text": ["Magic Studio is an advertising agency whose identity rests on a typographic idea: one graphic element connecting two separate words."]},
@@ -257,7 +257,7 @@
         {"heading": "The result", "text": ["The agency has a wordmark that is simple, memorable and a small demonstration of what it does for its clients."]}
       ],
       "images": [
-        {"src": "99de0ed9-4fde-4e59-b800-557df2fd63cb/Artboard+10.png", "alt": "Magic Studio logo in black and red"}
+        {"src": "4fd3ce73-local/magic-studio-logo.png", "alt": "Magic Studio logo in black and red"}
       ]
     },
     {
