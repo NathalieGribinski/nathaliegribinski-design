@@ -223,6 +223,7 @@ def build_work():
   <div class="wrap">
     <div class="section-head stack"><h2>{e(c['title'])}</h2><p>{e(c['intro'])}</p></div>
     <div class="grid grid-3 card-grid">{''.join(card(p, root) for p in items)}</div>
+    <p class="to-top-row"><a class="to-top" href="#" aria-label="Back to the top of the page">↑</a></p>
   </div>
 </section>"""
     body = f"""<section class="page-head">

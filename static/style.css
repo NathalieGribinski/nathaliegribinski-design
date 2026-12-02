@@ -550,3 +550,9 @@ main .btn:not(.btn-small) { font-size: 17px; }
 
 /* every testimonial card gets the same 7px orange strip as the project quotes and the About photo */
 .quote { border-left: 7px solid var(--accent-bright); }
+
+/* Work page: orange circle with a white arrow at the end of each category, back to the top */
+.to-top-row { display: flex; justify-content: flex-end; margin: 48px 0 0; }
+.to-top { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; text-decoration: none; font: 400 26px/1 var(--font); }
+.to-top:hover, .to-top:focus-visible { background: #8f380b; color: #fff; }
