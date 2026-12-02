@@ -411,3 +411,8 @@ html.lb-open { overflow: hidden; }
 /* Zoom viewer: white arrows and X on solid orange circles */
 .lb-btn { background: var(--accent); box-shadow: none; }
 .lb-btn:hover, .lb-btn:focus-visible { background: #8f380b; }
+
+/* Desktop: project titles on one line, spanning the page width above the picture */
+@media (min-width: 981px) {
+  .ph-top h1 { grid-column: 1 / -1; white-space: nowrap; }
+}
