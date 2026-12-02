@@ -124,14 +124,15 @@
       "old": ["valendralogo"],
       "category": "branding",
       "title": "Café Valandra",
-      "deliverable": "Logo, letterhead & flyers",
+      "deliverable": "Logo, letterhead, flyers & napkins",
       "industry": "Hospitality",
       "thumb": {"src": "6f74dcf0-2f62-4445-a43c-539c882c0313/VALANDRA.png", "fit": "contain"},
-      "summary": "A lion-headed identity for a restaurant and café in Costa Rica.",
+      "summary": "A lion logo, letterhead, flyers and napkins for a restaurant and café in Costa Rica.",
       "sections": [
-        {"heading": "The client", "text": ["Café Valandra is a restaurant and café in Costa Rica. The client asked for a lion's head as the central symbol of its identity."]},
-        {"heading": "The challenge", "text": ["The challenge was to turn this recognizable animal motif into a distinctive restaurant identity without relying on conventional hospitality imagery. The lion gives the brand its character, while the typeface adds a contrasting sense of movement and informality."]},
-        {"heading": "The result", "text": ["The identity extends across menus, flyers and printed materials, showing how a single graphic idea can create continuity across very different uses."]}
+        {"heading": "The client", "text": ["Café Valandra is a restaurant and café in Costa Rica. The owners asked for a lion's head as the main symbol of their brand."]},
+        {"heading": "The challenge", "text": ["A lion is a familiar symbol. The challenge was to make it feel unique to this café, without falling back on the usual restaurant clichés."]},
+        {"heading": "What I did", "text": ["I designed the lion's head logo and paired it with a flowing, informal typeface. The lion gives the brand its character, and the lettering adds movement and a relaxed feel."]},
+        {"heading": "The result", "text": ["I carried the logo across the letterhead, flyers, menus and napkins, so every printed piece clearly belongs to the same brand."]}
       ],
       "images": [
         {"src": "55eb7036-3457-4ce6-8d3c-37b7d58be378/VALANDRA.png", "alt": "Café Valandra logo with a red lion"},
