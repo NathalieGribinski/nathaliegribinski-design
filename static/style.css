@@ -311,3 +311,11 @@ p { margin: 0 0 1em; }
   .shot img { max-height: 75vh; }
   .shot.fit-contain { width: 100%; max-width: 420px; }
 }
+
+/* Desktop: first picture starts level with the INDUSTRY / WORK labels */
+.ph-top .lead { margin-bottom: 20px; }
+@media (min-width: 981px) {
+  .shots { grid-row: 2; }
+  .shot img { max-height: max(400px, calc(100vh - 380px)); }
+  .shot.fit-contain { width: min(100%, 640px, max(380px, calc(100vh - 380px))); }
+}
