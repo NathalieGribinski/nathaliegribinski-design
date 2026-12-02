@@ -416,3 +416,6 @@ html.lb-open { overflow: hidden; }
 @media (min-width: 981px) {
   .ph-top h1 { grid-column: 1 / -1; white-space: nowrap; }
 }
+
+/* 25px more space between the title and the gray description (picture moves down with it) */
+.ph-top h1 { margin-bottom: calc(.4em + 25px); }
