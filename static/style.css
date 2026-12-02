@@ -419,3 +419,7 @@ html.lb-open { overflow: hidden; }
 
 /* 25px more space between the title and the gray description (picture moves down with it) */
 .ph-top h1 { margin-bottom: calc(.4em + 25px); }
+
+/* Project testimonial: smaller quote, thicker orange line */
+.quote-large { border-left-width: 7px; }
+.quote-large blockquote p { font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.55; }
