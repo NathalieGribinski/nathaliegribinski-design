@@ -404,3 +404,10 @@ html.lb-open { overflow: hidden; }
 .ph-top .crumbs { justify-content: space-between; }
 .crumb-next { text-align: right; }
 @media (min-width: 981px) { .ph-top .crumbs { grid-column: 1 / -1; } }
+
+/* All buttons: white type on orange */
+.btn, .btn-ghost, .cta .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover, .btn-ghost:hover, .cta .btn:hover { background: #8f380b; border-color: #8f380b; color: #fff; }
+/* Zoom viewer: white arrows and X on solid orange circles */
+.lb-btn { background: var(--accent); box-shadow: none; }
+.lb-btn:hover, .lb-btn:focus-visible { background: #8f380b; }
