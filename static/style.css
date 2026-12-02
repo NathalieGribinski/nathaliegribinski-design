@@ -616,3 +616,11 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* project titles under the grid pictures: 15% smaller */
 .card-text h3 { font-size: .98rem; }
+
+/* services: what each one includes */
+.service { display: flex; flex-direction: column; }
+.service .service-list { list-style: none; padding: 12px 0 0; margin: 0 0 18px; border-top: 1px solid var(--line); }
+.service .service-list li { position: relative; padding-left: 16px; margin: 0 0 6px; color: var(--ink); }
+.service .service-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-bright); }
+.service .more { margin-top: auto; }
+.service p { flex-grow: 1; }

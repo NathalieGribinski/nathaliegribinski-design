@@ -19,22 +19,22 @@
   },
   "services": [
     {
-      "title": "Branding & logos",
+      "title": "Branding & logos", "includes": ["Logo design", "Business cards & stationery", "Menus, signage & merchandise"],
       "text": "Logos and identities that start as hand-drawn sketches, then carry through to cards, menus, signage and merchandise.",
       "link": "work/#branding"
     },
     {
-      "title": "Brochures & reports",
+      "title": "Brochures & reports", "includes": ["Brochures & flyers", "Annual & biennial reports", "White papers & presentations"],
       "text": "Brochures, annual reports and white papers that make detailed information clear and inviting to read.",
       "link": "work/#marketing"
     },
     {
-      "title": "Advertising",
+      "title": "Advertising", "includes": ["Print & digital ads", "Campaign systems", "Pharma & healthcare, review-ready"],
       "text": "Print and digital campaigns, including regulated pharmaceutical and healthcare work.",
       "link": "work/#advertising"
     },
     {
-      "title": "Illustration",
+      "title": "Illustration", "includes": ["Posters & book illustration", "Maps & editorial art", "Murals & large-scale work"],
       "text": "Original illustration for posters, books, maps and large-scale murals.",
       "link": "work/#illustration"
     }

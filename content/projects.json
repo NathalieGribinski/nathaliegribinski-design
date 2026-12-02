@@ -560,7 +560,6 @@
       "title": "Hotel Sofitel",
       "deliverable": "Poster, international winner",
       "industry": "Luxury hospitality",
-      "featured": 4,
       "thumb": {"src": "a4608fd8-1c46-4aa8-9dda-c03a0a225d90/sofitel+1.jpg"},
       "summary": "The international winning design in Sofitel's creative competition.",
       "sections": [
@@ -600,6 +599,7 @@
       "title": "Emory Hospital",
       "deliverable": "Large-scale mural",
       "industry": "Healthcare",
+      "featured": 4,
       "thumb": {"src": "e9b33ed0-9037-4821-8a86-53844bbde9b7/Brain+Final+wide.jpg"},
       "summary": "A mural on art and neuroscience for a children's hospital.",
       "sections": [

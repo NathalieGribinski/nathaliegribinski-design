@@ -234,7 +234,7 @@ def build_home():
     h = site["hero"]
     featured = sorted([p for p in projects if p.get("featured")], key=lambda p: p["featured"])
     services = "".join(
-        f'<a class="service" href="{link(root, s["link"])}"><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p><span class="more">See work →</span></a>'
+        f'<a class="service" href="{link(root, s["link"])}"><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p>{"<ul class=service-list>" + "".join(f"<li>{e(i)}</li>" for i in s.get("includes", [])) + "</ul>" if s.get("includes") else ""}<span class="more">See work →</span></a>'
         for s in site["services"]
     )
     tq = "".join(quote_block(quotes[i]) for i in site["home_testimonials"])
