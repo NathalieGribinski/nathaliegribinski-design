@@ -396,3 +396,4 @@ html.lb-open { overflow: hidden; }
 .shot.fit-contain { width: min(100%, 560px); }
 @media (min-width: 981px) { .shot.fit-contain { width: min(100%, 560px); } }
 .shot.fit-contain img { max-width: 58%; max-height: 58%; }
+@media (min-width: 981px) { .shot.fit-contain { width: min(100%, 560px, max(420px, calc(100vh - 330px))); } }
