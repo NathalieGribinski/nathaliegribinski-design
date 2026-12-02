@@ -374,3 +374,15 @@ html.lb-open { overflow: hidden; }
   .ph-top .lead { font-size: var(--lead-fs); line-height: 1.6; }
   .shots { margin-top: calc(var(--lead-fs) * 0.4475); }
 }
+
+/* Project pages: body and intro about 10% smaller with tighter leading.
+   Picture offset for the intro's capital letters at line-height 1.3: 0.65em - 0.7225em + 0.37em = 0.2975em */
+.project-text .meta dd,
+.project-text p,
+.project-text li { font-size: 13.8px; line-height: 1.5; }
+.project-body { --lead-fs: clamp(1rem, 1.62vw, 1.17rem); }
+.ph-top .lead { font-size: var(--lead-fs); line-height: 1.3; }
+@media (min-width: 981px) {
+  .ph-top .lead { line-height: 1.3; }
+  .shots { margin-top: calc(var(--lead-fs) * 0.2975); }
+}
