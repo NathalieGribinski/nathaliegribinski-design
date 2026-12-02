@@ -269,7 +269,7 @@ def build_projects():
   <div class="wrap">
     <div class="project-body">
       <div class="ph-top">
-        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a></p>
+        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><a class="crumb-next" href="{link(root, 'work/' + nxt['slug'] + '/')}" title="{e(nxt['title'])}">Next project →</a></p>
         <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
         <h1>{e(p['title'])}</h1>
         <p class="lead">{e(p['summary'])}</p>
@@ -281,7 +281,6 @@ def build_projects():
       <div class="shots">{imgs}</div>
     </div>
     {q}
-    <nav class="next"><span>Next project</span><a href="{link(root, 'work/' + nxt['slug'] + '/')}">{e(nxt['title'])} →</a></nav>
   </div>
 </article>
 {cta(root)}"""
