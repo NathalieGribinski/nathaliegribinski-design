@@ -189,7 +189,7 @@ def build_home():
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Selected work</h2><a href="{link(root, 'work/')}">All projects →</a></div>
-    <div class="grid grid-3">{''.join(card(p, root) for p in featured)}</div>
+    <div class="grid grid-3 card-grid">{''.join(card(p, root) for p in featured)}</div>
   </div>
 </section>
 <section class="section section-tint">
@@ -220,7 +220,7 @@ def build_work():
         sections += f"""<section class="section work-section" id="{c['id']}">
   <div class="wrap">
     <div class="section-head stack"><h2>{e(c['title'])}</h2><p>{e(c['intro'])}</p></div>
-    <div class="grid grid-3">{''.join(card(p, root) for p in items)}</div>
+    <div class="grid grid-3 card-grid">{''.join(card(p, root) for p in items)}</div>
   </div>
 </section>"""
     body = f"""<section class="page-head">
