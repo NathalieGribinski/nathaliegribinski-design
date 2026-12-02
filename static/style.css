@@ -610,3 +610,6 @@ main p:has(> .btn) { margin-top: 32px; }
 /* and another 20% (75.4% -> 90.5%) */
 .lb.lb-logo .lb-frame .lb-img { max-width: 90.5%; max-height: 90.5%; }
 .lb.lb-logo.zoomed .lb-frame .lb-img { width: 90.5%; }
+
+/* logos: same optical size in every white square (width set per logo by the build) */
+.card-img.fit-contain img[style], .shot.fit-contain img[style] { height: auto; max-width: none; max-height: none; }

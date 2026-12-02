@@ -58,6 +58,22 @@ def img_url(src, root, width=1500, trimmed=False):
     return f"{CDN}{src}?format={width}w"
 
 
+def logo_style(src, area):
+    """All logos look the same size in their white square: each one covers the same
+    share of the square's area (like CRN), whatever its shape. Returns an inline style."""
+    try:
+        from PIL import Image
+        name = local_name(src).rsplit(".", 1)[0]
+        f = ROOT / "images" / "web" / f"{name}-trim-800.webp"
+        w, h = Image.open(f).size
+    except Exception:
+        return ""
+    a = w / h
+    wf, hf = (area * a) ** 0.5, (area / a) ** 0.5
+    k = min(1, 0.85 / wf, 0.8 / hf)  # never wider than 85% or taller than 80% of the square
+    return f' style="width:{wf * k * 100:.1f}%"'
+
+
 def link(root, path):
     """Link to a folder page, e.g. link(root, 'work/') -> '../work/'."""
     if PREVIEW and (path == "" or path.endswith("/")):
@@ -130,7 +146,7 @@ def card(p, root, size="normal"):
     fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
     badge = '<span class="badge">Case study</span>' if p.get("case_study") else ""
     return f"""<a class="card card-{size}" href="{link(root, 'work/' + p['slug'] + '/')}">
-  <div class="card-img{fit}">{badge}<img src="{img_url(p['thumb']['src'], root, 1000, bool(fit))}" alt="" loading="lazy"></div>
+  <div class="card-img{fit}">{badge}<img src="{img_url(p['thumb']['src'], root, 1000, bool(fit))}"{logo_style(p['thumb']['src'], 0.245) if fit else ''} alt="" loading="lazy"></div>
   <div class="card-text">
     <p class="eyebrow">{e(p['deliverable'])} · {e(p['industry'])}</p>
     <h3>{e(p['title'])}</h3>
@@ -282,7 +298,7 @@ def build_projects():
             # logo projects: the logo sits on its white square; other pictures (T-shirts, stationery, photos)
             # are shown on their own and fill the picture column
             cls = (fit if n == 0 else "")
-            figs.append(f'<figure class="shot{cls}"><img src="{img_url(im["src"], root, 2000, bool(fit) and n == 0)}" data-full="{img_url(im["src"], root, 3000, bool(fit) and n == 0)}" alt="{e(im["alt"])}" loading="lazy"></figure>')
+            figs.append(f'<figure class="shot{cls}"><img src="{img_url(im["src"], root, 2000, bool(fit) and n == 0)}" data-full="{img_url(im["src"], root, 3000, bool(fit) and n == 0)}"{logo_style(im["src"], 0.32) if fit and n == 0 else ""} alt="{e(im["alt"])}" loading="lazy"></figure>')
             n += 1
         imgs = "".join(figs)
         extra = ""
