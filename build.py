@@ -435,6 +435,7 @@ def build_contact():
       <div class="contact-more">
         <p>My email: <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>.</p>
         <p>Based in {e(site['location'])}, working with clients anywhere.</p>
+        <img class="contact-photo" src="{img_url('a7e42cad-local/nathalie-portrait.jpg', root, 1000)}" alt="Nathalie Gribinski" loading="lazy">
       </div>
     </div>
     <form class="form" id="start" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">
