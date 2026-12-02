@@ -471,3 +471,10 @@ html.lb-open { overflow: hidden; }
 .shot.flip:hover .flip-hint { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
 .lb.no-zoom .lb-img, .lb.no-zoom .lb-frame { cursor: default; }
+
+/* "Have a project in mind?" band: darker warm beige instead of black */
+.cta { background: #cdbfa9; color: var(--ink); }
+.cta h2 { color: var(--ink); }
+.cta p { color: #4a423a; }
+.cta .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cta .btn:hover { background: #8f380b; border-color: #8f380b; color: #fff; }
