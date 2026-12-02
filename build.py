@@ -214,13 +214,19 @@ def build_home():
 
 
 # ---------- Work ----------
+def grid_key(p):
+    """Order inside a category: projects marked "first" lead, then case studies, then the rest."""
+    return (not p.get("first"), not p.get("case_study"), p.get("featured") or 99)
+
+
+
 def build_work():
     root = "../"
     chips = "".join(f'<a href="#{c["id"]}">{e(c["name"])}</a>' for c in categories)
     sections = ""
     for c in categories:
         items = [p for p in projects if p["category"] == c["id"]]
-        items.sort(key=lambda p: (not p.get("case_study"), p.get("featured") or 99))
+        items.sort(key=grid_key)
         sections += f"""<section class="section work-section" id="{c['id']}">
   <div class="wrap">
     <div class="section-head stack"><h2>{e(c['title'])}</h2><p>{e(c['intro'])}</p></div>
@@ -284,7 +290,7 @@ def build_projects():
             extra += f'<p><a class="btn btn-ghost" href="{e(p["flipbook"]["url"])}" rel="noopener" target="_blank">{e(p["flipbook"]["label"])} ↗</a></p>'
         q = quote_block(quotes[p["testimonial"]], "quote-large") if p.get("testimonial") else ""
         # previous / next stay inside the project's own category and loop around
-        same = [x for x in order if x["category"] == p["category"]]
+        same = sorted([x for x in order if x["category"] == p["category"]], key=grid_key)  # same order as the Work grid
         k = same.index(p)
         nxt = same[(k + 1) % len(same)]
         prv = same[(k - 1) % len(same)]

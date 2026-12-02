@@ -225,6 +225,7 @@
       "old": ["artisanlogo"],
       "category": "branding",
       "title": "Artisan",
+      "first": true,
       "deliverable": "Logo & T-shirt",
       "industry": "Creative talent agency",
       "thumb": {"src": "2b254f4c-390b-43e3-a6d6-282284804523/ARTISAN.png", "fit": "contain"},
