@@ -45,6 +45,8 @@ def local_name(src):
 
 def img_url(src, root, width=1500, trimmed=False):
     name = local_name(src)
+    if name.endswith(".svg"):  # vector logos are used as they are: sharp at any size
+        return f"{root}images/{name}"
     stem = name.rsplit(".", 1)[0] + ("-trim" if trimmed else "")
     web = f"{stem}-800.webp" if width <= 1000 else f"{stem}.webp"
     if width > 2000 and (ROOT / "images" / "web" / f"{stem}-full.webp").exists():

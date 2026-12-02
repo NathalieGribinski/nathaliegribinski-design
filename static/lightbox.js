@@ -91,7 +91,7 @@
     var r = (logo ? frame : big).getBoundingClientRect();
     var fx = e ? (e.clientX - r.left) / r.width : .5, fy = e ? (e.clientY - r.top) / r.height : .5;
     // never enlarge past the picture's real pixels, so it stays crisp
-    var room = big.naturalWidth / big.getBoundingClientRect().width;
+    var room = /\.svg($|\?)/i.test(big.src) ? 2.5 : big.naturalWidth / big.getBoundingClientRect().width; // vectors stay sharp
     if (on && room < 1.15) { box.classList.add('no-zoom'); return; }
     var scale = Math.min(room, 2.5);
     if (logo) frame.style.width = frame.style.height = on ? (r.width * scale) + 'px' : '';
