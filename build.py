@@ -41,6 +41,10 @@ def local_name(src):
 
 def img_url(src, root, width=1500):
     name = local_name(src)
+    stem = name.rsplit(".", 1)[0]
+    web = f"{stem}-800.webp" if width <= 1000 else f"{stem}.webp"
+    if (ROOT / "images" / "web" / web).exists():
+        return f"{root}images/web/{web}"
     if (ROOT / "images" / name).exists():
         return f"{root}images/{name}"
     return f"{CDN}{src}?format={width}w"
@@ -172,7 +176,7 @@ def build_home():
     </div>
     </div>
     <a class="hero-art" href="{link(root, h['image']['link'])}">
-      <img src="{img_url(h['image']['src'], root, 1200)}" alt="{e(h['image']['alt'])}">
+      <img src="{img_url(h['image']['src'], root, 1000)}" alt="{e(h['image']['alt'])}">
       <span>{e(h['image']['caption'])} →</span>
     </a>
   </div>
@@ -371,6 +375,13 @@ if __name__ == "__main__":
     OUT.mkdir()
     shutil.copytree(ROOT / "static", OUT / "static")
     if (ROOT / "images").exists():
-        shutil.copytree(ROOT / "images", OUT / "images")
+        # publish only the small web versions when they exist, plus any originals that don't have one
+        web = ROOT / "images" / "web"
+        for f in (ROOT / "images").iterdir():
+            if f.is_file() and not (web / (f.stem + ".webp")).exists():
+                (OUT / "images").mkdir(exist_ok=True)
+                shutil.copy2(f, OUT / "images" / f.name)
+        if web.exists():
+            shutil.copytree(web, OUT / "images" / "web")
     build_home(); build_work(); build_projects(); build_about(); build_contact(); build_404(); build_redirects()
     print(f"Built {len(projects)} projects into {OUT.name}/")

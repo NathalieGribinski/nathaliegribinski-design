@@ -25,6 +25,10 @@ jobs:
           python-version: "3.12"
       - name: Copy any new images from Squarespace
         run: python3 scripts/fetch_images.py
+      - name: Make small web versions of the images
+        run: |
+          pip install --quiet pillow
+          python3 scripts/optimize_images.py
       - name: Save new images in the repository
         run: |
           git config user.name "github-actions[bot]"
