@@ -662,3 +662,9 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* contact: text column a little wider so the gray intro fits on one line */
 @media (min-width: 981px) { .contact { grid-template-columns: 1.1fr 1fr; } }
+
+/* LinkedIn button at the right end of the menu: white "in" on an orange circle */
+.nav a.nav-in { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 700 15px/1 var(--font); text-decoration: none; letter-spacing: -.02em; padding-bottom: 1px; flex: none; }
+.nav a.nav-in:hover, .nav a.nav-in:focus-visible { background: #8f380b; color: #fff; }
+@media (max-width: 980px) { .nav a.nav-in { width: 28px; height: 28px; font-size: 13px; } }

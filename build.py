@@ -165,7 +165,7 @@ def page(title, body, root, description=None, current="", path="", image=None, e
       <img src="{img_url(site['mark']['src'], root, 100)}" alt="" width="36" height="36">
       <span>{e(site['name'])}</span>
     </a>
-    <nav class="nav" aria-label="Main">{nav}<a class="btn btn-small" href="{link(root, 'contact/#start')}">Start a project</a></nav>
+    <nav class="nav" aria-label="Main">{nav}<a class="btn btn-small" href="{link(root, 'contact/#start')}">Start a project</a><a class="nav-in" href="{e(site['linkedin'])}" target="_blank" rel="noopener" aria-label="Nathalie on LinkedIn" title="LinkedIn">in</a></nav>
   </div>
 </header>
 <main id="main">
