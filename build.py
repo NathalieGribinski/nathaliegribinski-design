@@ -72,7 +72,7 @@ def page(title, body, root, description=None, current=""):
     here = ' aria-current="page"'
     nav = "".join(
         f'<a href="{link(root, href)}"{here if current == key else ""}>{label}</a>'
-        for key, href, label in [("work", "work/", "Work"), ("about", "about/", "About"), ("contact", "contact/", "Contact")]
+        for key, href, label in [("about", "about/", "About"), ("work", "work/", "Work"), ("contact", "contact/", "Contact")]
     )
     year = "2026"
     return f"""<!doctype html>
