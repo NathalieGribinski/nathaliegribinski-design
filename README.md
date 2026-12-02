@@ -16,3 +16,5 @@ Every time a change is saved to the `main` branch, GitHub rebuilds the site and 
 The easiest way: ask Claude, for example "add a new branding project called X with these images" or "change the home page headline". Claude edits the files and you approve the change on GitHub.
 
 To check the site on your own computer: run `python3 build.py`, then open `dist/index.html`.
+
+Live site: https://nathaliegribinski.github.io/nathaliegribinski-design/ (until the domain is connected)
