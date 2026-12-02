@@ -1,13 +1,13 @@
 /* Nathalie Gribinski — site styles
    Colors and fonts are set once here, in :root. Change them and the whole site follows. */
 :root {
-  --bg: #faf7f2;          /* warm off-white page background */
+  --bg: #efe9df;          /* warm off-white page background */
   --surface: #ffffff;     /* cards */
-  --tint: #f2ece3;        /* alternate section background */
+  --tint: #e9e2d6;        /* alternate section background */
   --ink: #23201d;         /* main text */
   --muted: #6b635b;       /* secondary text */
-  --line: #e4dcd1;        /* hairlines */
-  --accent: #c24e17;      /* orange for buttons and links (readable on light backgrounds) */
+  --line: #d9cfc1;        /* hairlines */
+  --accent: #b3470f;      /* orange for buttons and links (readable on light backgrounds) */
   --accent-bright: #ee7a37; /* brighter orange for small highlights */
   --accent-ink: #ffffff;
   --radius: 10px;
@@ -53,7 +53,7 @@ p { margin: 0 0 1em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 5; background: rgba(250, 247, 242, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 5; background: rgba(239, 233, 223, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
 .brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
