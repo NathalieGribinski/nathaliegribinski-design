@@ -365,3 +365,12 @@ html.lb-open { overflow: hidden; }
   .lb-prev, .lb-next { top: auto; bottom: 6px; transform: none; width: 40px; height: 40px; }
   .lb-count { bottom: 16px; }
 }
+
+/* Desktop: picture top sits exactly on the top of the capital letters of the gray intro line.
+   Jost: line box is 1.6em, glyph box 1.445em, cap height 0.70em, ascent 1.07em
+   -> cap top is 0.8em - 0.7225em + 0.37em = 0.4475em below the top of the line. */
+.project-body { --lead-fs: clamp(1.1rem, 1.8vw, 1.3rem); }
+@media (min-width: 981px) {
+  .ph-top .lead { font-size: var(--lead-fs); line-height: 1.6; }
+  .shots { margin-top: calc(var(--lead-fs) * 0.4475); }
+}
