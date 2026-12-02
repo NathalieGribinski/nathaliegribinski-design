@@ -589,3 +589,7 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* zoom viewer: transparent artwork (e.g. the CircEsteem trees) sits on the page beige, not on the dark overlay */
 .lb:not(.lb-logo) .lb-img { background: var(--bg); }
+
+/* zoom viewer: the whole background is the page beige */
+.lb { background: var(--bg); }
+.lb-count { color: var(--muted); }
