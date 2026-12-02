@@ -254,10 +254,23 @@ def build_projects():
         fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
         # logo projects: only the logo itself (first picture) sits on a white square;
         # business cards, stationery and photos are shown on their own, untrimmed
-        imgs = "".join(
-            f'<figure class="shot{fit if n == 0 else (" card" if fit else "")}"><img src="{img_url(im["src"], root, 2000, bool(fit) and n == 0)}" alt="{e(im["alt"])}" loading="lazy"></figure>'
-            for n, im in enumerate(p["images"])
-        )
+        figs, ims, n = [], p["images"], 0
+        while n < len(ims):
+            im = ims[n]
+            nx = ims[n + 1] if n + 1 < len(ims) else None
+            if im["alt"].endswith("business card, front") and nx and nx["alt"].endswith("business card, back"):
+                # business card: front and back in one card that flips when clicked
+                figs.append(
+                    f'<figure class="shot card flip" tabindex="0" role="button" aria-pressed="false" aria-label="{e(im["alt"][:-7])}. Click to flip">'
+                    f'<div class="flip-inner"><img class="flip-front" src="{img_url(im["src"], root, 2000)}" alt="{e(im["alt"])}" loading="lazy">'
+                    f'<img class="flip-back" src="{img_url(nx["src"], root, 2000)}" alt="{e(nx["alt"])}" loading="lazy"></div>'
+                    f'<figcaption class="flip-hint">Click to flip ↻</figcaption></figure>'
+                )
+                n += 2
+                continue
+            figs.append(f'<figure class="shot{fit if n == 0 else (" card" if fit else "")}"><img src="{img_url(im["src"], root, 2000, bool(fit) and n == 0)}" alt="{e(im["alt"])}" loading="lazy"></figure>')
+            n += 1
+        imgs = "".join(figs)
         extra = ""
         if p.get("flipbook"):
             extra += f'<p><a class="btn btn-ghost" href="{e(p["flipbook"]["url"])}" rel="noopener" target="_blank">{e(p["flipbook"]["label"])} ↗</a></p>'

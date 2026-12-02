@@ -2,7 +2,18 @@
    Click the large picture to zoom in further; drag or scroll to move around.
    Arrows / swipe move between pictures; Esc, X or a click on the dark area closes. */
 (function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot img'));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot:not(.flip) img'));
+  // business cards: click (or Enter / Space) flips the card instead of zooming
+  Array.prototype.forEach.call(document.querySelectorAll('.shot.flip'), function (card) {
+    function flip() {
+      var on = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
+  });
   if (!imgs.length) return;
   var box = document.createElement('div');
   box.className = 'lb';

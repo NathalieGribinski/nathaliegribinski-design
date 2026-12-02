@@ -460,3 +460,13 @@ html.lb-open { overflow: hidden; }
 @media (max-width: 980px) {
   .card-grid { row-gap: 44px; }
 }
+
+/* Business cards: one card that flips between front and back */
+.shot.flip { cursor: pointer; perspective: 1600px; max-width: min(100%, 560px); }
+.flip-inner { display: grid; transition: transform .7s cubic-bezier(.2, .7, .2, 1); transform-style: preserve-3d; }
+.flip-inner img { grid-area: 1 / 1; width: 100%; height: auto; max-height: none; max-width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 3px rgba(35, 32, 29, .12), 0 6px 18px rgba(35, 32, 29, .08); }
+.flip-back { transform: rotateY(180deg); }
+.shot.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-hint { margin-top: 10px; font-size: .8rem; letter-spacing: .04em; color: var(--muted); }
+.shot.flip:hover .flip-hint { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
