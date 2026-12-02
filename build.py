@@ -244,7 +244,7 @@ def build_projects():
         order += [p for p in projects if p["category"] == c["id"]]
     for i, p in enumerate(order):
         cat = next(c for c in categories if c["id"] == p["category"])
-        if p.get("case_study"):
+        if p.get("sections"):
             text = "".join(
                 f'<div class="cs-block"><h2>{e(s["heading"])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in s["text"]) + "</div>"
                 for s in p["sections"]

@@ -86,7 +86,11 @@
       "industry": "Healthcare",
       "thumb": {"src": "44daa626-bc96-45c9-8d36-cc043bd4d1b9/KRAFF.png", "fit": "contain"},
       "summary": "An eye institute identity built from curves and negative space.",
-      "body": ["The Kraff Eye Institute identity was developed around the idea of vision as both a medical function and a way of perceiving the world.", "Rather than relying on a literal representation of the eye, I created a simplified symbol that suggests an eye through the interplay of curves and negative space. The relationship between the symbol and the elongated typography connects observation, precision and identity.", "The challenge was to create a recognizable mark that communicates the institute's specialization while remaining appropriate for a professional medical environment."],
+      "sections": [
+        {"heading": "The client", "text": ["The Kraff Eye Institute identity was developed around the idea of vision as both a medical function and a way of perceiving the world."]},
+        {"heading": "The challenge", "text": ["The challenge was to create a recognizable mark that communicates the institute's specialization while remaining appropriate for a professional medical environment."]},
+        {"heading": "What I did", "text": ["Rather than relying on a literal representation of the eye, I created a simplified symbol that suggests an eye through the interplay of curves and negative space. The relationship between the symbol and the elongated typography connects observation, precision and identity."]}
+      ],
       "images": [
         {"src": "751a0dce-0918-4430-b3e4-9b27ffc2d39a/KRAFF.png", "alt": "Kraff Eye Institute logo"},
         {"src": "9d979917-4cf6-474a-8040-ec80a47504e4/Artboard+1%403x.png", "alt": "Kraff Eye Institute business card, front"},
@@ -102,7 +106,11 @@
       "industry": "Fine art advisory",
       "thumb": {"src": "9b8daf27-b70e-462f-aae1-c6218bbf71b3/CRN.png", "fit": "contain"},
       "summary": "A restrained typographic identity for an art advisor.",
-      "body": ["CRN Fine Art is a fine art advisory company working with collectors on the acquisition and management of artwork.", "The identity separates the expressive nature of art from the professional role of an art advisor. Rather than using decorative references to painting or sculpture, I focused on a typographic approach supported by a minimal graphic element.", "Simplicity and restraint communicate expertise without imposing a particular artistic style, so the identity stays relevant across different artists, collections and periods."],
+      "sections": [
+        {"heading": "The client", "text": ["CRN Fine Art is a fine art advisory company working with collectors on the acquisition and management of artwork."]},
+        {"heading": "What I did", "text": ["The identity separates the expressive nature of art from the professional role of an art advisor. Rather than using decorative references to painting or sculpture, I focused on a typographic approach supported by a minimal graphic element."]},
+        {"heading": "The result", "text": ["Simplicity and restraint communicate expertise without imposing a particular artistic style, so the identity stays relevant across different artists, collections and periods."]}
+      ],
       "images": [
         {"src": "bf606088-0e2f-4116-acf0-228b10836a1b/CRN%40NEW.png", "alt": "CRN Fine Art logo in blue and white"},
         {"src": "26737983-07e6-43e0-b23b-f67cdfc12998/CRN+FRONT%403x.png", "alt": "CRN Fine Art business card, front"},
@@ -118,7 +126,11 @@
       "industry": "Hospitality",
       "thumb": {"src": "6f74dcf0-2f62-4445-a43c-539c882c0313/VALANDRA.png", "fit": "contain"},
       "summary": "A lion-headed identity for a restaurant and café in Costa Rica.",
-      "body": ["Café Valandra is a restaurant and café in Costa Rica. The client asked for a lion's head as the central symbol of its identity.", "The challenge was to turn this recognizable animal motif into a distinctive restaurant identity without relying on conventional hospitality imagery. The lion gives the brand its character, while the typeface adds a contrasting sense of movement and informality.", "The identity extends across menus, flyers and printed materials, showing how a single graphic idea can create continuity across very different uses."],
+      "sections": [
+        {"heading": "The client", "text": ["Café Valandra is a restaurant and café in Costa Rica. The client asked for a lion's head as the central symbol of its identity."]},
+        {"heading": "The challenge", "text": ["The challenge was to turn this recognizable animal motif into a distinctive restaurant identity without relying on conventional hospitality imagery. The lion gives the brand its character, while the typeface adds a contrasting sense of movement and informality."]},
+        {"heading": "The result", "text": ["The identity extends across menus, flyers and printed materials, showing how a single graphic idea can create continuity across very different uses."]}
+      ],
       "images": [
         {"src": "55eb7036-3457-4ce6-8d3c-37b7d58be378/VALANDRA.png", "alt": "Café Valandra logo with a red lion"},
         {"src": "1badf73b-a40e-4513-90b4-9d64ea435865/Artboard+1%403x.png", "alt": "Café Valandra letterhead"},
@@ -135,7 +147,10 @@
       "industry": "Music education",
       "thumb": {"src": "462cf605-ea99-466e-b8a0-9809d318297b/ROOTS.png", "fit": "contain"},
       "summary": "A tree and a piano, joined in one symbol for a piano education initiative.",
-      "body": ["Firm Roots is a piano education initiative built around the relationship between musical discipline and creative development.", "The logo brings together the tree, a symbol of growth, and the piano, the foundation of musical learning. Rather than treating technique and creativity as separate, the identity presents them as parts of the same process: technical knowledge is the root from which personal expression grows."],
+      "sections": [
+        {"heading": "The client", "text": ["Firm Roots is a piano education initiative built around the relationship between musical discipline and creative development."]},
+        {"heading": "What I did", "text": ["The logo brings together the tree, a symbol of growth, and the piano, the foundation of musical learning. Rather than treating technique and creativity as separate, the identity presents them as parts of the same process: technical knowledge is the root from which personal expression grows."]}
+      ],
       "images": [
         {"src": "33dba277-ed09-40ec-9fd7-e21bb444f89a/ROOTS.png", "alt": "Firm Roots logo: a tree with musical-note leaves and piano-key roots"}
       ]
@@ -149,7 +164,10 @@
       "industry": "Creative studio",
       "thumb": {"src": "dd380715-9fdd-4abd-adf7-aa5bfed719a9/ROOT+%26+RISE.png", "fit": "contain"},
       "summary": "Stability and change in a single tree for a creative studio.",
-      "body": ["Root & Rise is a creative studio whose identity explores the relationship between stability and change, two ideas that often coexist in the creative process.", "The tree's roots represent the foundations of an idea and its upward growth suggests its potential to evolve. The identity brings them together in one visual metaphor: experimentation becomes more meaningful when it rests on a clear foundation."],
+      "sections": [
+        {"heading": "The client", "text": ["Root & Rise is a creative studio whose identity explores the relationship between stability and change, two ideas that often coexist in the creative process."]},
+        {"heading": "What I did", "text": ["The tree's roots represent the foundations of an idea and its upward growth suggests its potential to evolve. The identity brings them together in one visual metaphor: experimentation becomes more meaningful when it rests on a clear foundation."]}
+      ],
       "images": [
         {"src": "32767cd0-a8cf-4dea-9b2c-a14af324b51e/ROOT+%26+RISE.png", "alt": "Root & Rise logo: a tree with flame-like branches inside a circle"}
       ]
@@ -163,7 +181,10 @@
       "industry": "Café & pawnshop",
       "thumb": {"src": "a923f26f-e694-4498-a09c-663eaac16028/Artboard+8.png", "fit": "contain"},
       "summary": "Character-driven branding built around a voodoo bullfrog.",
-      "body": ["Phyllis's Voodoo is a branding concept built around an unconventional character: a voodoo bullfrog whose personality becomes the center of the business identity.", "Working from a detailed creative brief, I developed Phyllis as more than a decorative mascot. Her accessories, gestures and mysterious surroundings create a fictional world that connects an everyday café and pawnshop with fantasy and the supernatural, and open possibilities for signage, merchandise and other uses."],
+      "sections": [
+        {"heading": "The client", "text": ["Phyllis's Voodoo is a branding concept built around an unconventional character: a voodoo bullfrog whose personality becomes the center of the business identity."]},
+        {"heading": "What I did", "text": ["Working from a detailed creative brief, I developed Phyllis as more than a decorative mascot. Her accessories, gestures and mysterious surroundings create a fictional world that connects an everyday café and pawnshop with fantasy and the supernatural, and open possibilities for signage, merchandise and other uses."]}
+      ],
       "images": [
         {"src": "07477967-9c37-41e0-8b5f-e9e3501cf094/Artboard+8.png", "alt": "Phyllis's Voodoo logo: a masked frog holding a voodoo doll and a pocket watch"}
       ]
@@ -177,7 +198,11 @@
       "industry": "Home furnishings",
       "thumb": {"src": "e21949b9-622b-4d40-8135-cc23bbcda6b0/Artboard+9.png", "fit": "contain"},
       "summary": "A monogram that stays recognizable from Amazon thumbnails to packaging.",
-      "body": ["Habitat Avenue is a home furnishings brand selling on Amazon, where a recognizable identity matters in a marketplace crowded with competing brands.", "The logo combines the initials H and A into a single geometric symbol, using negative space to connect the two letters. Its architectural structure hints at home furnishings without literal furniture.", "The mark stays recognizable at every size, from small product listings to packaging and promotional materials."],
+      "sections": [
+        {"heading": "The client", "text": ["Habitat Avenue is a home furnishings brand selling on Amazon, where a recognizable identity matters in a marketplace crowded with competing brands."]},
+        {"heading": "What I did", "text": ["The logo combines the initials H and A into a single geometric symbol, using negative space to connect the two letters. Its architectural structure hints at home furnishings without literal furniture."]},
+        {"heading": "The result", "text": ["The mark stays recognizable at every size, from small product listings to packaging and promotional materials."]}
+      ],
       "images": [
         {"src": "80d0e690-85e5-4401-82e6-27c5e10a6cdd/Artboard+9.png", "alt": "Habitat Avenue logo: a blue letter H with an orange house-shaped accent"}
       ]
@@ -191,7 +216,10 @@
       "industry": "Creative talent agency",
       "thumb": {"src": "2b254f4c-390b-43e3-a6d6-282284804523/ARTISAN.png", "fit": "contain"},
       "summary": "A clean, memorable identity for a creative talent agency.",
-      "body": ["Artisan represents freelance professionals across creative fields. The goal was a clean, memorable identity that communicates both professionalism and individuality.", "The logo combines a refined typographic system with a distinctive graphic element, in a restrained palette that works in print and on screen. The T-shirt design carries the brand into a physical format."],
+      "sections": [
+        {"heading": "The client", "text": ["Artisan represents freelance professionals across creative fields. The goal was a clean, memorable identity that communicates both professionalism and individuality."]},
+        {"heading": "What I did", "text": ["The logo combines a refined typographic system with a distinctive graphic element, in a restrained palette that works in print and on screen. The T-shirt design carries the brand into a physical format."]}
+      ],
       "images": [
         {"src": "3c8c064d-b530-4681-8c4f-a68ef55de9ca/ARTISAN.png", "alt": "Artisan logo with a jumping figure and the tagline Representing Freelance Professionals"},
         {"src": "b2dc2619-e0f7-4f19-b49e-2e289f3c9a56/NG_Artisan_T-Shirt.png", "alt": "Artisan T-shirt design"}
@@ -206,7 +234,10 @@
       "industry": "Advertising agency",
       "thumb": {"src": "b66294d3-12d6-4694-aa54-1fa5cd229386/Artboard+10.png", "fit": "contain"},
       "summary": "One red dot shared by two words.",
-      "body": ["Magic Studio is an advertising agency whose identity rests on a typographic idea: one graphic element connecting two separate words.", "A single red circle serves as the dot of both letter i's in Magic and Studio. By making one element do two jobs, the logo shows how a small intervention can change the way a familiar wordmark is read, which is what good advertising does."],
+      "sections": [
+        {"heading": "The client", "text": ["Magic Studio is an advertising agency whose identity rests on a typographic idea: one graphic element connecting two separate words."]},
+        {"heading": "What I did", "text": ["A single red circle serves as the dot of both letter i's in Magic and Studio. By making one element do two jobs, the logo shows how a small intervention can change the way a familiar wordmark is read, which is what good advertising does."]}
+      ],
       "images": [
         {"src": "99de0ed9-4fde-4e59-b800-557df2fd63cb/Artboard+10.png", "alt": "Magic Studio logo in black and red"}
       ]
@@ -221,7 +252,10 @@
       "featured": 5,
       "thumb": {"src": "5a46ab03-39ba-4745-9a3b-dcfe6c52c2d2/rOONEY+SQUARE.jpg"},
       "summary": "Dense regulatory content turned into a refined visual system.",
-      "body": ["Rooney, Rippie & Ratnaswamy is a boutique law firm specializing in energy, infrastructure, environmental and regulatory law, working with major clients in the utility and energy sectors.", "I designed a comprehensive brochure and presentation that translate dense regulatory content into a refined, accessible visual system, with a consistent layout, a strong typographic hierarchy and energy-focused imagery."],
+      "sections": [
+        {"heading": "The client", "text": ["Rooney, Rippie & Ratnaswamy is a boutique law firm specializing in energy, infrastructure, environmental and regulatory law, working with major clients in the utility and energy sectors."]},
+        {"heading": "What I did", "text": ["I designed a comprehensive brochure and presentation that translate dense regulatory content into a refined, accessible visual system, with a consistent layout, a strong typographic hierarchy and energy-focused imagery."]}
+      ],
       "images": [
         {"src": "bc48b656-0118-44b3-b9a9-948bc8853efb/Doc_Rooney_April+2025.jpg", "alt": "Spire Energy Regulatory and Litigation Overview cover with a pipeline at sunset"},
         {"src": "678b7f2d-669d-4570-b56c-b4dbfeeda451/Doc_Rooney_April+20252.jpg", "alt": "Inside page of the regulatory overview"},
@@ -239,7 +273,10 @@
       "industry": "Real estate",
       "thumb": {"src": "bfd92dae-2fb4-4927-ae1a-853e1c037682/Pope+Bulding+Brochure_Page_1.jpg"},
       "summary": "A brochure for historic Chicago lofts, with a custom illustrated map.",
-      "body": ["The Pope Building is a historic Chicago property transformed into modern residential lofts. The brochure brings together architectural heritage and contemporary urban living.", "Typography, photography and editorial composition guide the reader through the building, its features and its neighborhood, with each spread paced to move between information and visual storytelling. A custom illustrated map highlights local amenities and reinforces the sense of place."],
+      "sections": [
+        {"heading": "The client", "text": ["The Pope Building is a historic Chicago property transformed into modern residential lofts. The brochure brings together architectural heritage and contemporary urban living."]},
+        {"heading": "What I did", "text": ["Typography, photography and editorial composition guide the reader through the building, its features and its neighborhood, with each spread paced to move between information and visual storytelling. A custom illustrated map highlights local amenities and reinforces the sense of place."]}
+      ],
       "images": [
         {"src": "6fe99c83-f85c-465e-abf7-72f27d156756/cover+plus+bc.jpg", "alt": "The Pope Building brochure, front and back cover"}
       ],
@@ -255,7 +292,10 @@
       "industry": "Nonprofit",
       "thumb": {"src": "16b7557d-0112-4cb7-bf46-4b437653efbe/Shriver+thumbails.jpg"},
       "summary": "An annual report for a national center on poverty law.",
-      "body": ["The Sargent Shriver National Center on Poverty Law advances social and economic justice for people living in poverty, through advocacy, policy and community partnerships in housing, healthcare, education and workforce development.", "The report combines financial data, program updates, editorial content, imagery and infographics into a comprehensive view of the organization's work and impact."],
+      "sections": [
+        {"heading": "The client", "text": ["The Sargent Shriver National Center on Poverty Law advances social and economic justice for people living in poverty, through advocacy, policy and community partnerships in housing, healthcare, education and workforce development."]},
+        {"heading": "What I did", "text": ["The report combines financial data, program updates, editorial content, imagery and infographics into a comprehensive view of the organization's work and impact."]}
+      ],
       "images": [
         {"src": "3eadb23d-1282-4c9a-8ed8-83a0392d2174/COER+FOR+WESITE.png", "alt": "Shriver Center report cover"}
       ],
@@ -270,7 +310,10 @@
       "industry": "Enterprise software",
       "thumb": {"src": "e0de31cf-d177-45c7-96f0-6fb00179df9f/Coveo_Whitepaper_101069_V12indd.jpg"},
       "summary": "A white paper that makes complex information easy to navigate.",
-      "body": ["For Coveo, a leader in AI-powered search and knowledge management, I designed a white paper on the value of collective enterprise knowledge in a data-driven world.", "Following Coveo's brand system, I used a structured layout, a clear typographic hierarchy and their signature blue and orange palette. Charts, callouts and editorial pacing make complex information easier to navigate."],
+      "sections": [
+        {"heading": "The client", "text": ["For Coveo, a leader in AI-powered search and knowledge management, I designed a white paper on the value of collective enterprise knowledge in a data-driven world."]},
+        {"heading": "What I did", "text": ["Following Coveo's brand system, I used a structured layout, a clear typographic hierarchy and their signature blue and orange palette. Charts, callouts and editorial pacing make complex information easier to navigate."]}
+      ],
       "images": [
         {"src": "02bb2e7b-db68-4baf-affd-31eff7bbc98f/Coveo_Sqaure+for+marketing.jpg", "alt": "Coveo white paper cover"},
         {"src": "4ba6c98d-6e58-4f5f-abca-b7586652c32b/Coveo_Whitepaper_revised3.jpg", "alt": "Coveo white paper inside spread"},
@@ -287,7 +330,10 @@
       "industry": "Healthcare",
       "thumb": {"src": "5cfe7190-bb2c-47eb-b47d-94bfc372d7fc/Thumbail+Atropen.png"},
       "summary": "Urgency and clarity for an emergency treatment.",
-      "body": ["AtroPen is an emergency treatment used in critical situations where time is essential. The brochure focuses on urgency, clarity and impact, translating complex medical information into a direct, engaging experience.", "Bold typography and real-life imagery create tension and awareness. Headlines such as \"When seconds matter\" become central visual elements, while charts, timelines and educational content are organized into a clear, accessible layout."],
+      "sections": [
+        {"heading": "The client", "text": ["AtroPen is an emergency treatment used in critical situations where time is essential. The brochure focuses on urgency, clarity and impact, translating complex medical information into a direct, engaging experience."]},
+        {"heading": "What I did", "text": ["Bold typography and real-life imagery create tension and awareness. Headlines such as \"When seconds matter\" become central visual elements, while charts, timelines and educational content are organized into a clear, accessible layout."]}
+      ],
       "images": [
         {"src": "672329d0-a206-4b02-b8ec-a2de57cf8d43/Artboard+1.png", "alt": "AtroPen brochure cover"},
         {"src": "94aeb143-6df8-40a3-ab17-5282fd072fe0/Atropen+brochure_SPREAD+1.png", "alt": "AtroPen brochure spread"},
@@ -303,7 +349,10 @@
       "industry": "Healthcare",
       "thumb": {"src": "2ad6a598-45ca-4874-a1a5-cfef5ba352b3/Whinro_Marj-100.jpg"},
       "summary": "Balancing red spheres as a metaphor for platelet balance.",
-      "body": ["WinRho SDF (Baxter Healthcare) treats immune thrombocytopenic purpura (ITP) and requires clear, precise communication in a highly regulated environment.", "I developed a series of print and marketing materials, including journal ads, a formulary kit and promotional visuals. Balancing red spheres represent platelet balance and tie every piece into one memorable system."],
+      "sections": [
+        {"heading": "The client", "text": ["WinRho SDF (Baxter Healthcare) treats immune thrombocytopenic purpura (ITP) and requires clear, precise communication in a highly regulated environment."]},
+        {"heading": "What I did", "text": ["I developed a series of print and marketing materials, including journal ads, a formulary kit and promotional visuals. Balancing red spheres represent platelet balance and tie every piece into one memorable system."]}
+      ],
       "images": [
         {"src": "fb6e78b8-b02c-4a6a-aa93-1c21407032d8/NG_Whinro_Formulary+Kit+1.png", "alt": "WinRho SDF formulary kit"},
         {"src": "db0643d1-3ea0-4af8-a2d6-fa10df99f99e/Artboard+2.png", "alt": "WinRho SDF campaign piece"},
@@ -319,7 +368,10 @@
       "industry": "Healthcare",
       "thumb": {"src": "7354790a-2215-42a9-80f6-fdfe76352066/Levoxyl_Square.png"},
       "summary": "A lighter, whimsical tone for pharmaceutical design.",
-      "body": ["Levoxyl gave me the chance to bring a lighter, more whimsical tone to pharmaceutical design. Built around the product's distinctive pill shape, the sales aid uses playful character illustrations, expressive typography and a spiral-bound format to make the message memorable.", "While the piece has humor and personality, it stays clear, structured and appropriate for a healthcare audience."],
+      "sections": [
+        {"heading": "What I did", "text": ["Levoxyl gave me the chance to bring a lighter, more whimsical tone to pharmaceutical design. Built around the product's distinctive pill shape, the sales aid uses playful character illustrations, expressive typography and a spiral-bound format to make the message memorable."]},
+        {"heading": "The result", "text": ["While the piece has humor and personality, it stays clear, structured and appropriate for a healthcare audience."]}
+      ],
       "images": [
         {"src": "d05cd776-aae3-4fcf-8a3a-39d231737f67/Levoxyl-COVER.png", "alt": "Levoxyl sales aid cover"},
         {"src": "d4e7e25d-9f19-464b-b5f0-1359f344f102/Levoxyl-3.jpg", "alt": "Levoxyl sales aid page"},
@@ -336,7 +388,9 @@
       "industry": "Nursing education",
       "thumb": {"src": "f75904cc-5516-4542-8713-a38f4bd15d9d/Thuimbnail+Tutor.png"},
       "summary": "Color-coded NCLEX study cards for nursing students.",
-      "body": ["NCLEX study card concepts for Tutor in Scrubs, a nursing education resource. Created in Adobe Illustrator, they use color-coded sections, typography and icons to organize medical information into categories such as symptoms, pathophysiology and nursing considerations."],
+      "sections": [
+        {"heading": "The project", "text": ["NCLEX study card concepts for Tutor in Scrubs, a nursing education resource. Created in Adobe Illustrator, they use color-coded sections, typography and icons to organize medical information into categories such as symptoms, pathophysiology and nursing considerations."]}
+      ],
       "images": [
         {"src": "988229b6-3902-4eb2-96e8-f1a9127123f3/NCLEX_VERT+1.png", "alt": "NCLEX study card concept"},
         {"src": "4a6ba20f-0a0b-4fb9-9bda-ac5c15c8fcad/NCLEX_VERT+2.png", "alt": "NCLEX study card concept"},
@@ -353,7 +407,10 @@
       "industry": "Creative talent agency",
       "thumb": {"src": "9e1d2d4a-c165-4010-af5d-a4e5a2df3e14/ARTISAN-100.jpg"},
       "summary": "Creativity exists everywhere and within everyone.",
-      "body": ["This award-winning poster for Artisan explores the idea that creativity is not confined to a place, a time or a profession.", "A layered collage of typography, textures and found imagery forms a human figure in motion, symbolizing the energy and diversity of freelance professionals. Black, white and red give it structure and impact."],
+      "sections": [
+        {"heading": "The project", "text": ["This award-winning poster for Artisan explores the idea that creativity is not confined to a place, a time or a profession."]},
+        {"heading": "What I did", "text": ["A layered collage of typography, textures and found imagery forms a human figure in motion, symbolizing the energy and diversity of freelance professionals. Black, white and red give it structure and impact."]}
+      ],
       "images": [
         {"src": "2ad9fd52-e625-4917-8ce8-839bee04afbd/ARTISAN+POSTER-100.jpg", "alt": "Artisan poster: black-and-white collage forming a figure in motion"}
       ]
@@ -367,7 +424,10 @@
       "industry": "Film",
       "thumb": {"src": "41c7fdf5-1068-4ece-914d-a320db81ce22/Alchemy+of+Dreams+Poster.jpg"},
       "summary": "A visual universe around a retelling of the Faust myth.",
-      "body": ["Alchemy of Dreams is a visual universe developed around a reinterpretation of the Faust myth, across a poster, editorial spreads and conceptual graphics.", "Inspired by alchemical symbols and historical textures, the work explores transformation and identity. Each piece is part of a larger system in which typography, composition and symbolism create one visual language."],
+      "sections": [
+        {"heading": "The project", "text": ["Alchemy of Dreams is a visual universe developed around a reinterpretation of the Faust myth, across a poster, editorial spreads and conceptual graphics."]},
+        {"heading": "What I did", "text": ["Inspired by alchemical symbols and historical textures, the work explores transformation and identity. Each piece is part of a larger system in which typography, composition and symbolism create one visual language."]}
+      ],
       "images": [
         {"src": "d7f66a98-d6c1-49bd-872c-081dd664a5d5/Alchemy+of+Dreams+Poster.jpg", "alt": "Alchemy of Dreams film poster"},
         {"src": "285b4cc2-9013-419d-94ee-a7c9be757860/Foundations-of-Alchemy.jpg", "alt": "Foundations of Alchemy spread"},
@@ -385,7 +445,10 @@
       "featured": 6,
       "thumb": {"src": "1f859b9c-5fe4-4228-938c-84ee5a8e616a/Biaxin.jpg"},
       "summary": "Confidence and reliability, without clinical imagery.",
-      "body": ["For Biaxin XL, I art directed a pharmaceutical ad that communicates confidence and reliability without typical clinical imagery.", "An unexpected visual, a man calmly sunbathing beside an alligator, creates immediate tension, while the headline reinforces certainty in treatment. The monochrome illustration against bold brand colors gives the piece a strong, distinctive presence."],
+      "sections": [
+        {"heading": "The client", "text": ["For Biaxin XL, I art directed a pharmaceutical ad that communicates confidence and reliability without typical clinical imagery."]},
+        {"heading": "What I did", "text": ["An unexpected visual, a man calmly sunbathing beside an alligator, creates immediate tension, while the headline reinforces certainty in treatment. The monochrome illustration against bold brand colors gives the piece a strong, distinctive presence."]}
+      ],
       "images": [
         {"src": "7995e16b-e7ac-4e9e-9906-7a132a5000b2/Biaxin.jpg", "alt": "Biaxin XL ad: a man sunbathing beside an open-mouthed alligator, headline Are you as sure as XL?"}
       ]
@@ -399,7 +462,10 @@
       "industry": "Healthcare",
       "thumb": {"src": "9e76606d-cfdb-4895-9fee-6a2909bb8d16/Whinro_Ad-100.jpg"},
       "summary": "A figure in motion with red spheres, symbolizing platelet restoration.",
-      "body": ["WinRho SDF (Baxter Healthcare) treats immune thrombocytopenic purpura (ITP). For this journal ad, I built the concept around balance: a dynamic figure interacting with red spheres symbolizes platelet restoration.", "Bold imagery and concise messaging capture attention while conveying the product's clinical purpose clearly."],
+      "sections": [
+        {"heading": "The client", "text": ["WinRho SDF (Baxter Healthcare) treats immune thrombocytopenic purpura (ITP). For this journal ad, I built the concept around balance: a dynamic figure interacting with red spheres symbolizes platelet restoration."]},
+        {"heading": "What I did", "text": ["Bold imagery and concise messaging capture attention while conveying the product's clinical purpose clearly."]}
+      ],
       "images": [
         {"src": "0677d4bd-2e53-4f63-83c9-b144195b4d2b/NG_Whinro_Journal+Ad.png", "alt": "WinRho SDF journal ad with an athlete balancing red balls"}
       ]
@@ -413,7 +479,10 @@
       "industry": "Emergency medicine",
       "thumb": {"src": "3fb56dfc-6560-4d97-a00d-8afc3c307446/Atropen.jpg"},
       "summary": "A time-sensitive emergency, communicated with clarity.",
-      "body": ["This AtroPen campaign communicates a time-sensitive medical emergency through a strong concept and a clear information structure.", "Working within a regulated pharmaceutical framework, I combined bold headlines, direct imagery and concise product messaging to convey urgency while keeping the content organized and readable."],
+      "sections": [
+        {"heading": "The project", "text": ["This AtroPen campaign communicates a time-sensitive medical emergency through a strong concept and a clear information structure."]},
+        {"heading": "What I did", "text": ["Working within a regulated pharmaceutical framework, I combined bold headlines, direct imagery and concise product messaging to convey urgency while keeping the content organized and readable."]}
+      ],
       "images": [
         {"src": "9dd0a71c-af9f-4d6b-a975-e22e2f775ea8/Atropen2.jpg", "alt": "AtroPen ad featuring emergency responders in protective gear"}
       ]
@@ -427,7 +496,10 @@
       "industry": "Healthcare",
       "thumb": {"src": "4fce0dbc-bb5d-4e8a-90c2-c26241b6e443/Artboard+1.png"},
       "summary": "A consistent digital ad system for surgical and injectable services.",
-      "body": ["CLS Health provides advanced cosmetic surgery and aesthetic treatments. I designed a series of digital ads for surgical and injectable services, with one consistent visual system across formats.", "Soft, refined colors, a clear typographic hierarchy and approachable imagery convey trust while keeping a modern, elevated look."],
+      "sections": [
+        {"heading": "The client", "text": ["CLS Health provides advanced cosmetic surgery and aesthetic treatments. I designed a series of digital ads for surgical and injectable services, with one consistent visual system across formats."]},
+        {"heading": "What I did", "text": ["Soft, refined colors, a clear typographic hierarchy and approachable imagery convey trust while keeping a modern, elevated look."]}
+      ],
       "images": [
         {"src": "93cb8a34-3e59-4d25-83e6-eb699cffacdc/CLS_All+in+one.png", "alt": "CLS Health ad series"},
         {"src": "c174f118-339b-4119-9835-56d75513a66f/CLS_Injectables.png", "alt": "CLS Health injectables ad"}
@@ -443,7 +515,10 @@
       "featured": 4,
       "thumb": {"src": "a4608fd8-1c46-4aa8-9dda-c03a0a225d90/sofitel+1.jpg"},
       "summary": "The international winning design in Sofitel's creative competition.",
-      "body": ["This poster was created for Sofitel Chicago as part of an international creative competition. My concept was a distinctive visual interpretation of the hotel's identity, combining artistic expression, sophisticated composition and a strong sense of color.", "Rather than relying on conventional hospitality imagery, I approached it as an original work of art, bringing my personal visual language into a commercial context. The poster was selected as the international winning design."],
+      "sections": [
+        {"heading": "The client", "text": ["This poster was created for Sofitel Chicago as part of an international creative competition. My concept was a distinctive visual interpretation of the hotel's identity, combining artistic expression, sophisticated composition and a strong sense of color."]},
+        {"heading": "What I did", "text": ["Rather than relying on conventional hospitality imagery, I approached it as an original work of art, bringing my personal visual language into a commercial context. The poster was selected as the international winning design."]}
+      ],
       "images": [
         {"src": "20ca54fa-841f-4188-b475-838c919a7b23/sofitel+2.jpg", "alt": "Sofitel poster: colorful mixed-media collage with figures, flowers, wine and the words un air de fête"}
       ],
@@ -458,7 +533,10 @@
       "industry": "Luxury hospitality",
       "thumb": {"src": "f22a58d1-5a46-41a3-9432-53a120de4ba8/Small+Thumbnail+for+Meridian.jpg"},
       "summary": "Two hotel brands in one composition, without losing either.",
-      "body": ["Following the international recognition of my Sofitel poster, I was commissioned to create a second piece exploring the relationship between Sofitel and Le Méridien.", "The challenge was to bring two established identities into one composition without diminishing either. I approached it as a conversation between two distinct personalities, each contributing to a shared visual story."],
+      "sections": [
+        {"heading": "The client", "text": ["Following the international recognition of my Sofitel poster, I was commissioned to create a second piece exploring the relationship between Sofitel and Le Méridien."]},
+        {"heading": "The challenge", "text": ["The challenge was to bring two established identities into one composition without diminishing either. I approached it as a conversation between two distinct personalities, each contributing to a shared visual story."]}
+      ],
       "images": [
         {"src": "73cbbce1-bfe2-4b23-83b0-bb72a2e288c4/final.jpg", "alt": "Sofitel and Le Méridien poster in blue and red with martini glasses and figures"}
       ]
@@ -472,7 +550,10 @@
       "industry": "Healthcare",
       "thumb": {"src": "e9b33ed0-9037-4821-8a86-53844bbde9b7/Brain+Final+wide.jpg"},
       "summary": "A mural on art and neuroscience for a children's hospital.",
-      "body": ["Emory Hospital commissioned this large-scale mural for a children's hospital in Atlanta, exploring the relationship between art, neuroscience and the human experience.", "I began with an original black-and-white drawing on paper, then developed and colorized it in Adobe Illustrator, keeping the spontaneity of the hand drawing at architectural scale. NFL players later added their signatures and personal messages, turning it into a collective expression of solidarity."],
+      "sections": [
+        {"heading": "The client", "text": ["Emory Hospital commissioned this large-scale mural for a children's hospital in Atlanta, exploring the relationship between art, neuroscience and the human experience."]},
+        {"heading": "What I did", "text": ["I began with an original black-and-white drawing on paper, then developed and colorized it in Adobe Illustrator, keeping the spontaneity of the hand drawing at architectural scale. NFL players later added their signatures and personal messages, turning it into a collective expression of solidarity."]}
+      ],
       "images": [
         {"src": "e9b33ed0-9037-4821-8a86-53844bbde9b7/Brain+Final+wide.jpg", "alt": "Emory Hospital mural, final colorized artwork"},
         {"src": "5c1c8339-9d73-4f5b-b6a8-64562d5708c5/Brain+B-BW.jpg", "alt": "Original black-and-white drawing for the mural"},
@@ -488,7 +569,10 @@
       "industry": "Performing arts",
       "thumb": {"src": "8e04774d-f710-4264-a95f-4fd341c609f6/treesquare-100.jpg"},
       "summary": "Stained-glass trees for a live circus performance.",
-      "body": ["A series of original tree illustrations commissioned for the animated backdrop of a one-hour circus performance at a corporate event, inspired by the Tree of Life.", "The imagery had to evolve alongside a live performance without competing with the performers. I developed several interpretations of the same theme, each a different visual experience with a consistent identity."],
+      "sections": [
+        {"heading": "The client", "text": ["A series of original tree illustrations commissioned for the animated backdrop of a one-hour circus performance at a corporate event, inspired by the Tree of Life."]},
+        {"heading": "The challenge", "text": ["The imagery had to evolve alongside a live performance without competing with the performers. I developed several interpretations of the same theme, each a different visual experience with a consistent identity."]}
+      ],
       "images": [
         {"src": "4cff757f-d540-49e9-b307-94e6d40f7919/Colored+tree.png", "alt": "Colored stained-glass tree"},
         {"src": "0eceff83-b1a0-41b0-9f61-b23020ee2206/White+tree+1.png", "alt": "White tree illustration"},
@@ -508,7 +592,10 @@
       "industry": "Real estate",
       "thumb": {"src": "aa29b3d4-a870-4e8f-a7fe-67c76105e74b/Pope+Infographics_Square.png"},
       "summary": "An illustrated guide to life in Printer's Row.",
-      "body": ["For The Pope Building in Chicago's historic Printer's Row, this illustrated map presents the neighborhood as part of the property's identity.", "Rather than only showing streets and distances, it connects the building to the restaurants, culture, shops and everyday amenities that define life there, balancing geographic accuracy with a distinctive illustrative style."],
+      "sections": [
+        {"heading": "The client", "text": ["For The Pope Building in Chicago's historic Printer's Row, this illustrated map presents the neighborhood as part of the property's identity."]},
+        {"heading": "What I did", "text": ["Rather than only showing streets and distances, it connects the building to the restaurants, culture, shops and everyday amenities that define life there, balancing geographic accuracy with a distinctive illustrative style."]}
+      ],
       "images": [
         {"src": "8207fa53-3c30-4b2b-984a-b9a060123519/Artboard+1%402x.png", "alt": "Illustrated neighborhood map for The Pope Building"},
         {"src": "d82da59b-5899-4914-9d78-679daca696f5/MAP+OBJECTS++.png", "alt": "Illustrated icons used on the map"}
@@ -524,7 +611,10 @@
       "industry": "Publishing",
       "thumb": {"src": "54152d49-a335-480f-9d76-325d7abfffbc/Mist_Square.jpg"},
       "summary": "A 70-page book of poetry and original illustrations.",
-      "body": ["In the Mist of Fire is a 70-page book combining poetry and original illustrations. Each illustration was drawn by hand, then developed digitally.", "Rather than simply illustrating the poems, the artwork adds its own layer of meaning. The design balances rhythm, sequencing and the relationship between text and image."],
+      "sections": [
+        {"heading": "The project", "text": ["In the Mist of Fire is a 70-page book combining poetry and original illustrations. Each illustration was drawn by hand, then developed digitally."]},
+        {"heading": "What I did", "text": ["Rather than simply illustrating the poems, the artwork adds its own layer of meaning. The design balances rhythm, sequencing and the relationship between text and image."]}
+      ],
       "images": [
         {"src": "f2d6f046-d5d1-4841-8a94-046d0802deb2/cover2.jpg", "alt": "In the Mist of Fire book cover"},
         {"src": "8ae1da27-1616-4b04-917a-c1bbc9af368f/In+the+mist+of+fire_Redid10.jpg", "alt": "Spread from In the Mist of Fire"},
@@ -543,7 +633,10 @@
       "industry": "Publishing",
       "thumb": {"src": "062fa488-2b0f-48dc-be77-da5485f92e40/square+to+put.jpg"},
       "summary": "72 imaginary animals, turned into one book.",
-      "body": ["Le Carnaval des Animaux is a personal illustration and editorial design project featuring 72 imaginary animals, each with its own personality.", "The challenge was to turn 72 independent illustrations into one cohesive book. Through sequencing, composition and layout, each creature keeps its own presence while the book reads as a single story."],
+      "sections": [
+        {"heading": "The project", "text": ["Le Carnaval des Animaux is a personal illustration and editorial design project featuring 72 imaginary animals, each with its own personality."]},
+        {"heading": "The challenge", "text": ["The challenge was to turn 72 independent illustrations into one cohesive book. Through sequencing, composition and layout, each creature keeps its own presence while the book reads as a single story."]}
+      ],
       "images": [
         {"src": "639cc548-5d64-4f5e-8973-2d01e6661e36/cover.jpg", "alt": "Le Carnaval des Animaux book cover"}
       ],
@@ -559,7 +652,10 @@
       "industry": "Publishing",
       "thumb": {"src": "580d1354-18a4-46fc-9416-fd9e77c18eaf/SQUARE+TO+LINK.jpg"},
       "summary": "Monsters that are funny, vulnerable and endearing.",
-      "body": ["La Farandole des Monstres is a section of Le Carnaval des Animaux introducing imaginary creatures that challenge our idea of monsters.", "Instead of frightening, these characters reveal humor, vulnerability and individuality, celebrating the unexpected beyond conventional rules of beauty and proportion."],
+      "sections": [
+        {"heading": "The project", "text": ["La Farandole des Monstres is a section of Le Carnaval des Animaux introducing imaginary creatures that challenge our idea of monsters."]},
+        {"heading": "What I did", "text": ["Instead of frightening, these characters reveal humor, vulnerability and individuality, celebrating the unexpected beyond conventional rules of beauty and proportion."]}
+      ],
       "images": [
         {"src": "7dec45f9-60b7-4a13-ab5c-71067348904d/Mosaic+intro.jpg", "alt": "Mosaic of 49 imaginary creature faces"}
       ],
@@ -574,7 +670,10 @@
       "industry": "Personal work",
       "thumb": {"src": "48387740-8db3-4cf2-b252-74411728d2af/PSHYCHADELIC+ILLUSTRATIONS-100.jpg"},
       "summary": "Playful forms and bold color in a personal visual language.",
-      "body": ["This series explores the space between abstraction and representation, where familiar forms suggest unexpected characters and stories.", "Developed through years of artistic experimentation, the work doesn't start from a fixed image. I let forms interact and develop, discovering new possibilities along the way, while keeping a recognizable identity."],
+      "sections": [
+        {"heading": "The project", "text": ["This series explores the space between abstraction and representation, where familiar forms suggest unexpected characters and stories."]},
+        {"heading": "What I did", "text": ["Developed through years of artistic experimentation, the work doesn't start from a fixed image. I let forms interact and develop, discovering new possibilities along the way, while keeping a recognizable identity."]}
+      ],
       "images": [
         {"src": "11fa6b8b-7199-4de5-b7ed-d626a06ba7ce/Group+A_orange_big.png", "alt": "Abstract illustration in orange"},
         {"src": "bee6a6ff-d20f-4c0d-a0cb-c1f10a9f8661/Group+A_+Flower_big.png", "alt": "Abstract flower illustration"},
