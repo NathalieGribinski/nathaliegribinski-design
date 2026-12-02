@@ -547,3 +547,6 @@ main .btn:not(.btn-small) { font-size: 17px; }
 /* Work page category pills in the site orange */
 .chips a { color: var(--accent); border-color: var(--accent); }
 .chips a:hover, .chips a:focus-visible { background: var(--accent); color: #fff; }
+
+/* every testimonial card gets the same 7px orange strip as the project quotes and the About photo */
+.quote { border-left: 7px solid var(--accent-bright); }
