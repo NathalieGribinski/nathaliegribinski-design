@@ -39,9 +39,9 @@ def local_name(src):
     return f"{uid[:8]}-{stem}.{ext.lower()}"
 
 
-def img_url(src, root, width=1500):
+def img_url(src, root, width=1500, trimmed=False):
     name = local_name(src)
-    stem = name.rsplit(".", 1)[0]
+    stem = name.rsplit(".", 1)[0] + ("-trim" if trimmed else "")
     web = f"{stem}-800.webp" if width <= 1000 else f"{stem}.webp"
     if (ROOT / "images" / "web" / web).exists():
         return f"{root}images/web/{web}"
@@ -121,7 +121,7 @@ def card(p, root, size="normal"):
     fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
     badge = '<span class="badge">Case study</span>' if p.get("case_study") else ""
     return f"""<a class="card card-{size}" href="{link(root, 'work/' + p['slug'] + '/')}">
-  <div class="card-img{fit}">{badge}<img src="{img_url(p['thumb']['src'], root, 1000)}" alt="" loading="lazy"></div>
+  <div class="card-img{fit}">{badge}<img src="{img_url(p['thumb']['src'], root, 1000, bool(fit))}" alt="" loading="lazy"></div>
   <div class="card-text">
     <p class="eyebrow">{e(p['deliverable'])} · {e(p['industry'])}</p>
     <h3>{e(p['title'])}</h3>
@@ -248,7 +248,7 @@ def build_projects():
             text = "".join(f"<p>{e(t)}</p>" for t in p["body"])
         fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
         imgs = "".join(
-            f'<figure class="shot{fit}"><img src="{img_url(im["src"], root, 2000)}" alt="{e(im["alt"])}" loading="lazy"></figure>'
+            f'<figure class="shot{fit}"><img src="{img_url(im["src"], root, 2000, bool(fit))}" alt="{e(im["alt"])}" loading="lazy"></figure>'
             for im in p["images"]
         )
         extra = ""

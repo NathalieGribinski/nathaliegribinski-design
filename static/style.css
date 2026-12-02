@@ -243,3 +243,12 @@ p { margin: 0 0 1em; }
   .project-text > .project-head { order: 1; margin: 0; }
   .shots { order: 2; }
 }
+
+/* Logos: a smaller white tile, with the logo filling it and a 20px white border */
+.shot.fit-contain { height: auto; width: 100%; max-width: 460px; padding: 20px; }
+.shot.fit-contain img { max-width: 100%; max-height: none; padding: 0; }
+.card-img.fit-contain img { padding: 20px; }
+@media (max-width: 980px) {
+  .shot.fit-contain { padding: 20px; max-width: 360px; }
+  .shot.fit-contain img { max-height: none; }
+}
