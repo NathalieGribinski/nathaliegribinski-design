@@ -50,8 +50,9 @@
   function fitSize() {
     if (box.classList.contains('lb-logo') || !dims[i]) return;
     var cs = getComputedStyle(stage);
-    var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    // pictures open at 80% of the room available
+    var W = (stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * 0.8;
+    var H = (stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * 0.8;
     function fitted(d) { var f = Math.min(1, W / d[0], H / d[1]); return [d[0] * f, d[1] * f]; }
     var smallest = Infinity;
     dims.forEach(function (d) { if (d) { var s = fitted(d); smallest = Math.min(smallest, s[0] * s[1]); } });

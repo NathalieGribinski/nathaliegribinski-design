@@ -593,3 +593,8 @@ main p:has(> .btn) { margin-top: 32px; }
 /* zoom viewer: the whole background is the page beige */
 .lb { background: var(--bg); }
 .lb-count { color: var(--muted); }
+
+/* zoom viewer: pictures open 20% smaller */
+.lb:not(.zoomed) .lb-img { max-width: 80%; max-height: 80%; }
+.lb.lb-logo .lb-frame .lb-img { max-width: 58%; max-height: 58%; }
+.lb.lb-logo:not(.zoomed) .lb-frame { width: min(80%, calc((100vh - 112px) * .8)); }
