@@ -346,11 +346,13 @@ def build_contact():
     root = "../"
     body = f"""<section class="page-head">
   <div class="wrap contact">
-    <div>
+    <div class="contact-text">
       <h1>Let's talk about your project</h1>
       <p class="lead">Tell me a little about what you need, and we can take it from there.</p>
-      <p>My email: <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>.</p>
-      <p>Based in {e(site['location'])}, working with clients anywhere.</p>
+      <div class="contact-more">
+        <p>My email: <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>.</p>
+        <p>Based in {e(site['location'])}, working with clients anywhere.</p>
+      </div>
     </div>
     <div class="form">
       <h2>Email me</h2>

@@ -482,3 +482,16 @@ html.lb-open { overflow: hidden; }
 /* Menu bar: same darker beige as the contact band */
 .site-header { background: rgba(205, 191, 169, .96); border-bottom-color: #bfb09a; }
 .nav a:not(.btn):hover, .nav a[aria-current="page"] { color: #86340a; }
+
+/* Contact page: top of the white box level with the capital letters of the gray intro line
+   (same rule as project pages: cap top = 0.4475em below the top of a 1.6 line) */
+.contact { --lead-fs: clamp(1.1rem, 1.8vw, 1.3rem); }
+@media (min-width: 981px) {
+  .contact { grid-template-rows: auto auto 1fr; row-gap: 0; }
+  .contact-text { display: contents; }
+  .contact-text > * { grid-column: 1; }
+  .contact-text h1 { grid-row: 1; }
+  .contact-text .lead { grid-row: 2; font-size: var(--lead-fs); line-height: 1.6; margin-top: 0; }
+  .contact-more { grid-row: 3; }
+  .contact .form { grid-column: 2; grid-row: 2 / span 2; align-self: start; margin-top: calc(var(--lead-fs) * 0.4475); }
+}
