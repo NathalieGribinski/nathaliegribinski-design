@@ -11,13 +11,13 @@
   box.setAttribute('aria-label', 'Enlarged picture');
   box.hidden = true;
   box.innerHTML =
-    '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
+    '<div class="lb-stage"><div class="lb-frame"><img class="lb-img" alt=""></div></div>' +
     '<button class="lb-btn lb-close" aria-label="Close">×</button>' +
     '<button class="lb-btn lb-prev" aria-label="Previous picture">‹</button>' +
     '<button class="lb-btn lb-next" aria-label="Next picture">›</button>' +
     '<p class="lb-count"></p>';
   document.body.appendChild(box);
-  var stage = box.querySelector('.lb-stage'), big = box.querySelector('.lb-img');
+  var stage = box.querySelector('.lb-stage'), big = box.querySelector('.lb-img'), frame = box.querySelector('.lb-frame');
   var count = box.querySelector('.lb-count'), i = 0, last = null;
 
   function show(n) {
@@ -27,7 +27,7 @@
     big.alt = src.alt;
     box.classList.toggle('lb-logo', !!src.closest('.fit-contain'));
     box.classList.remove('zoomed');
-    big.style.width = '';
+    big.style.width = frame.style.width = frame.style.height = '';
     count.textContent = imgs.length > 1 ? (i + 1) + ' / ' + imgs.length : '';
     box.querySelector('.lb-prev').hidden = box.querySelector('.lb-next').hidden = imgs.length < 2;
   }
@@ -45,9 +45,11 @@
   }
   function zoom(e) {
     var on = !box.classList.contains('zoomed');
-    var r = big.getBoundingClientRect();
+    var logo = box.classList.contains('lb-logo');
+    var r = (logo ? frame : big).getBoundingClientRect();
     var fx = e ? (e.clientX - r.left) / r.width : .5, fy = e ? (e.clientY - r.top) / r.height : .5;
-    big.style.width = on ? Math.max(r.width * 2.2, big.naturalWidth) + 'px' : '';
+    if (logo) frame.style.width = frame.style.height = on ? (r.width * 2.2) + 'px' : '';
+    else big.style.width = on ? Math.max(r.width * 2.2, big.naturalWidth) + 'px' : '';
     box.classList.toggle('zoomed', on);
     if (on) {
       stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
@@ -67,7 +69,7 @@
   });
 
   var moved = false, sx, sy, sl, st, down = false;
-  big.addEventListener('mousedown', function (e) {
+  frame.addEventListener('mousedown', function (e) {
     down = true; moved = false; sx = e.clientX; sy = e.clientY; sl = stage.scrollLeft; st = stage.scrollTop;
     e.preventDefault();
   });
@@ -78,7 +80,7 @@
     stage.scrollTop = st - (e.clientY - sy);
   });
   window.addEventListener('mouseup', function () { down = false; });
-  big.addEventListener('click', function (e) { e.stopPropagation(); if (!moved) zoom(e); moved = false; });
+  frame.addEventListener('click', function (e) { e.stopPropagation(); if (!moved) zoom(e); moved = false; });
   stage.addEventListener('click', function (e) { if (e.target === stage) close(); });
   box.querySelector('.lb-close').addEventListener('click', close);
   box.querySelector('.lb-prev').addEventListener('click', function () { show(i - 1); });

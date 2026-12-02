@@ -423,3 +423,16 @@ html.lb-open { overflow: hidden; }
 /* Project testimonial: smaller quote, thicker orange line */
 .quote-large { border-left-width: 7px; }
 .quote-large blockquote p { font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.55; }
+
+/* Zoom viewer: logos stay on their white square, logo at the same 58% as on the page */
+.lb-frame { display: contents; }
+.lb-logo .lb-img { background: none; padding: 0; border-radius: 0; }
+.lb.lb-logo .lb-frame {
+  display: flex; align-items: center; justify-content: center; margin: auto; flex: none;
+  width: min(100%, calc(100vh - 112px)); aspect-ratio: 1 / 1; height: auto;
+  background: #fff; border-radius: var(--radius); cursor: zoom-in;
+}
+.lb.lb-logo .lb-frame .lb-img { max-width: 58%; max-height: 58%; width: auto; height: auto; margin: 0; }
+.lb.lb-logo.zoomed .lb-stage { display: flex; padding: 0; }
+.lb.lb-logo.zoomed .lb-frame { max-width: none; cursor: grab; }
+.lb.lb-logo.zoomed .lb-frame .lb-img { max-width: 58%; max-height: 58%; width: 58%; }
