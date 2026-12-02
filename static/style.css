@@ -445,3 +445,10 @@ html.lb-open { overflow: hidden; }
 .project-text .cs-block h2 { font-size: 15.5px; font-weight: 600; line-height: 1.3; margin: 1.5em 0 .35em; }
 .project-text .cs-block:first-child h2 { margin-top: 0; }
 .project-text .cs-block p { margin: 0 0 .6em; }
+
+/* Work and home grids: square tiles. Pictures fill the square (cropped, no beige);
+   logos stay on white, about 20% smaller than before */
+.card-img { aspect-ratio: 1 / 1; background: none; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; padding: 0; }
+.card-img.fit-contain { background: var(--surface); display: flex; align-items: center; justify-content: center; }
+.card-img.fit-contain img { width: 70%; height: 52%; object-fit: contain; padding: 0; }
