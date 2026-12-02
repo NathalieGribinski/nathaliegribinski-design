@@ -504,3 +504,9 @@ html.lb-open { overflow: hidden; }
 :root { --chrome: #d6cab7; --chrome-line: #c6b8a2; }
 .site-header { background: var(--chrome); border-bottom-color: var(--chrome-line); }
 .site-footer { background: var(--chrome); border-top-color: var(--chrome-line); }
+
+/* Testimonials: darker beige cards (same as menu and footer) with more space between them */
+.quote { background: var(--chrome); border-color: var(--chrome-line); margin-bottom: 48px; }
+.quote figcaption span { color: #4f4842; }
+.masonry { column-gap: 48px; }
+.grid.quotes { gap: 48px; }
