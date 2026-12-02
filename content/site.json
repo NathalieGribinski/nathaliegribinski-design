@@ -1,0 +1,154 @@
+{
+  "name": "Nathalie Gribinski",
+  "role": "Graphic designer & illustrator",
+  "email": "Nathaliegribinski@gmail.com",
+  "location": "Chicago",
+  "linkedin": "https://www.linkedin.com/in/nathaliegribinski/",
+  "url": "https://nathaliegribinski.design",
+  "description": "Chicago graphic designer and illustrator. Branding, brochures, annual reports, advertising and illustration for healthcare, law, education, hospitality and the arts.",
+  "hero": {
+    "eyebrow": "Chicago graphic designer & illustrator",
+    "headline": "Branding, print and illustration with a hand-drawn touch.",
+    "intro": "For more than 20 years I've helped healthcare, law, education, hospitality and arts organizations say what they mean, clearly and with character.",
+    "image": {
+      "src": "20ca54fa-841f-4188-b475-838c919a7b23/sofitel+2.jpg",
+      "alt": "Hotel Sofitel poster, the international winning design: a colorful mixed-media collage",
+      "caption": "Hotel Sofitel poster, international winning design",
+      "link": "work/sofitel/"
+    }
+  },
+  "services": [
+    {
+      "title": "Branding & logos",
+      "text": "Logos and identities that start as hand-drawn sketches, then carry through to cards, menus, signage and merchandise.",
+      "link": "work/#branding"
+    },
+    {
+      "title": "Brochures & reports",
+      "text": "Brochures, annual reports and white papers that make detailed information clear and inviting to read.",
+      "link": "work/#marketing"
+    },
+    {
+      "title": "Advertising",
+      "text": "Print and digital campaigns, including regulated pharmaceutical and healthcare work.",
+      "link": "work/#advertising"
+    },
+    {
+      "title": "Illustration",
+      "text": "Original illustration for posters, books, maps and large-scale murals.",
+      "link": "work/#illustration"
+    }
+  ],
+  "industries": [
+    "Healthcare",
+    "Law",
+    "Education",
+    "Hospitality",
+    "Nonprofits",
+    "The arts"
+  ],
+  "home_testimonials": [
+    "philippe",
+    "jackie",
+    "phil"
+  ],
+  "testimonials": [
+    {
+      "id": "jackie",
+      "title": "Original ideas",
+      "quote": "I hired Nathalie to help with marketing and branding materials for my company. Her work was amazing. She is responsive and had great original ideas. Highly recommend!",
+      "name": "Jackie V.",
+      "role": "Partner and Owner"
+    },
+    {
+      "id": "allan",
+      "title": "Impeccable design sense",
+      "quote": "I hired Nathalie to design an animated backdrop for a one-hour circus performance at a corporate event. Her creativity is unbounded, and her design sense is impeccable.",
+      "name": "Allan R.",
+      "role": "Art Director"
+    },
+    {
+      "id": "duane",
+      "title": "First-rate, versatile artist",
+      "quote": "Nathalie is a first-rate, versatile artist and would be an asset to any agency or company looking for bold designs and a unique perspective.",
+      "name": "Duane N.",
+      "role": "Executive Creative Director"
+    },
+    {
+      "id": "stewart",
+      "title": "A real talent",
+      "quote": "Nathalie is a real talent. I worked closely with her in a difficult creative environment (healthcare). She showed poise and patience as she did inventive work that had style and flair, always strategically on target.",
+      "name": "Stewart Y.",
+      "role": "Sr. VP, Planning Director"
+    },
+    {
+      "id": "ruth",
+      "title": "Responsive and quick",
+      "quote": "I hired Nathalie for rebranding, redesigning my logo and creating my new website. She was very responsive and quick to put together options for me to choose. Her designs are professional and easy to use in branding. I would hire her again for any future needs.",
+      "name": "Ruth C.",
+      "role": "Art Consultant"
+    },
+    {
+      "id": "tony",
+      "title": "Highly developed artistic skills",
+      "quote": "I worked with Nathalie at one of the biggest healthcare ad agencies in the country, and I can attest to her excellent design and highly developed artistic skills. I have been friends with her for 15 years, and I can also attest that she is a wonderful human being. I highly recommend her.",
+      "name": "Tony P.",
+      "role": "Senior Medical Director, Medical Communications"
+    },
+    {
+      "id": "phil",
+      "title": "Fresh, thoughtful ideas",
+      "quote": "I hired Nathalie for her fresh, thoughtful ideas, always served with a delightful twist. There are good designers to be found, but rarely a thinking designer who is a good team member and always delivers excellent work.",
+      "name": "Phil A.",
+      "role": "CEO and Strategic Director, PSA"
+    },
+    {
+      "id": "peter",
+      "title": "Expertise and professionalism",
+      "quote": "I have always been very impressed with the level of expertise and professionalism she exhibited, the ease of working together with her, the completed project and her follow up to ensure everything worked out for me as I intended. I highly recommend Nathalie to anyone needing top notch graphic arts work completed at a fair price.",
+      "name": "Peter G.",
+      "role": "Business Owner"
+    },
+    {
+      "id": "philippe",
+      "title": "Remarkable creativity",
+      "quote": "Nathalie took the time to understand my vision and target audience, translating it into a stunning logo that perfectly captures the essence of my brand. The design is modern, elegant, and truly stands out in a competitive market.",
+      "name": "Philippe Lesuisse",
+      "role": "Photographer, Imagine"
+    }
+  ],
+  "about": {
+    "portrait": {
+      "src": "49a96142-b198-4276-92c8-fcec7c8455cd/Nathalie-Chaperon+rouge.jpg",
+      "alt": "Nathalie Gribinski in a bright red hooded jacket"
+    },
+    "lead": "Design is where clarity and feeling come together.",
+    "body": [
+      "I'm a Chicago-based graphic designer and artist with more than two decades of experience across healthcare, hospitality, education, law and the arts. My work spans branding, brochures, editorial design, marketing materials and illustration, always with a focus on structure, rhythm and visual impact.",
+      "Originally from Paris, I studied law before moving to Chicago and turning to fine art and design. That foundation still shapes how I work: balancing clarity, strategy and an artist's eye.",
+      "I bring both discipline and originality to each project, with close attention to typography, hierarchy, color and emotional tone, while making sure the work stays purposeful and effective."
+    ],
+    "process": [
+      {
+        "title": "Listen",
+        "text": "Every project begins with understanding the goal, the audience and the feeling the work should convey."
+      },
+      {
+        "title": "Sketch",
+        "text": "I develop ideas through research, visual exploration and often hand-drawn sketches."
+      },
+      {
+        "title": "Refine",
+        "text": "I refine the work in Illustrator, InDesign or Photoshop with close attention to hierarchy, typography and detail."
+      },
+      {
+        "title": "Collaborate",
+        "text": "I stay responsive and flexible throughout, so the final piece fits your vision and carries real care and originality."
+      }
+    ]
+  },
+  "mark": {
+    "src": "ff6f0ded-f7f4-4f7b-9367-e93abd1e86ad/Logo+for+about+page.png",
+    "alt": ""
+  }
+}

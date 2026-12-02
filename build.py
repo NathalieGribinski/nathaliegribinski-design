@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""Builds the website into the dist/ folder.
+
+All the words live in content/site.json and content/projects.json.
+Change those files (or ask Claude to), then run:  python3 build.py
+GitHub runs this automatically every time a change is pushed (see .github/workflows/deploy.yml).
+
+Images: each image is looked up in images/. If it hasn't been copied there
+yet, the page uses the original Squarespace copy instead, so nothing breaks.
+"""
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import unquote_plus
+
+ROOT = Path(__file__).parent
+CDN = "https://images.squarespace-cdn.com/content/v1/67ab805a8249564dd2905ed7/"
+PREVIEW = "--preview" in sys.argv          # explicit index.html links, for previews
+OUT = ROOT / ("preview" if PREVIEW else "dist")
+
+site = json.loads((ROOT / "content/site.json").read_text())
+data = json.loads((ROOT / "content/projects.json").read_text())
+projects = data["projects"]
+categories = data["categories"]
+by_slug = {p["slug"]: p for p in projects}
+quotes = {t["id"]: t for t in site["testimonials"]}
+e = html.escape
+
+
+def local_name(src):
+    """'uuid/File+Name.png' -> 'uuid8-file-name.png' (the name used in images/)."""
+    uid, fname = src.split("/", 1)
+    fname = unquote_plus(fname)
+    stem, _, ext = fname.rpartition(".")
+    stem = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
+    return f"{uid[:8]}-{stem}.{ext.lower()}"
+
+
+def img_url(src, root, width=1500):
+    name = local_name(src)
+    if (ROOT / "images" / name).exists():
+        return f"{root}images/{name}"
+    return f"{CDN}{src}?format={width}w"
+
+
+def link(root, path):
+    """Link to a folder page, e.g. link(root, 'work/') -> '../work/'."""
+    if PREVIEW and (path == "" or path.endswith("/")):
+        path += "index.html"
+    if "#" in path and PREVIEW:
+        a, h = path.split("#", 1)
+        path = (a + ("index.html" if a.endswith("/") or a == "" else "")) + "#" + h
+    return root + path
+
+
+def page(title, body, root, description=None, current=""):
+    desc = e(description or site["description"])
+    full_title = e(title + " | " + site["name"] if title else site["name"] + " | " + site["role"].capitalize())
+    here = ' aria-current="page"'
+    nav = "".join(
+        f'<a href="{link(root, href)}"{here if current == key else ""}>{label}</a>'
+        for key, href, label in [("work", "work/", "Work"), ("about", "about/", "About"), ("contact", "contact/", "Contact")]
+    )
+    year = "2026"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{desc}">
+<link rel="icon" href="{img_url(site['mark']['src'], root, 100)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{link(root, '')}">
+      <img src="{img_url(site['mark']['src'], root, 100)}" alt="" width="36" height="36">
+      <span>{e(site['name'])}</span>
+    </a>
+    <nav class="nav" aria-label="Main">{nav}<a class="btn btn-small" href="{link(root, 'contact/')}">Start a project</a></nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-name">{e(site['name'])}</p>
+      <p>{e(site['role'].capitalize())} · {e(site['location'])}</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>
+      <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="footer-copy">© {year} {e(site['name'])}</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def card(p, root, size="normal"):
+    cat = next(c for c in categories if c["id"] == p["category"])
+    fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
+    badge = '<span class="badge">Case study</span>' if p.get("case_study") else ""
+    return f"""<a class="card card-{size}" href="{link(root, 'work/' + p['slug'] + '/')}">
+  <div class="card-img{fit}">{badge}<img src="{img_url(p['thumb']['src'], root, 1000)}" alt="" loading="lazy"></div>
+  <div class="card-text">
+    <p class="eyebrow">{e(p['deliverable'])} · {e(p['industry'])}</p>
+    <h3>{e(p['title'])}</h3>
+    <p>{e(p['summary'])}</p>
+  </div>
+</a>"""
+
+
+def quote_block(t, cls=""):
+    return f"""<figure class="quote {cls}">
+  <blockquote><p>“{e(t['quote'])}”</p></blockquote>
+  <figcaption><strong>{e(t['name'])}</strong><span>{e(t['role'])}</span></figcaption>
+</figure>"""
+
+
+def cta(root):
+    return f"""<section class="cta">
+  <div class="wrap cta-inner">
+    <h2>Have a project in mind?</h2>
+    <p>I'd love to hear what you're working on.</p>
+    <a class="btn" href="{link(root, 'contact/')}">Start a project</a>
+  </div>
+</section>"""
+
+
+def write(path, content):
+    f = OUT / path
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(content)
+
+
+# ---------- Home ----------
+def build_home():
+    root = ""
+    h = site["hero"]
+    featured = sorted([p for p in projects if p.get("featured")], key=lambda p: p["featured"])
+    services = "".join(
+        f'<a class="service" href="{link(root, s["link"])}"><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p><span class="more">See work →</span></a>'
+        for s in site["services"]
+    )
+    tq = "".join(quote_block(quotes[i]) for i in site["home_testimonials"])
+    inds = "".join(f"<li>{e(i)}</li>" for i in site["industries"])
+    body = f"""<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+    <p class="eyebrow">{e(h['eyebrow'])}</p>
+    <h1>{e(h['headline'])}</h1>
+    <p class="lead">{e(h['intro'])}</p>
+    <div class="actions">
+      <a class="btn" href="{link(root, 'work/')}">See my work</a>
+      <a class="btn btn-ghost" href="{link(root, 'contact/')}">Start a project</a>
+    </div>
+    </div>
+    <a class="hero-art" href="{link(root, h['image']['link'])}">
+      <img src="{img_url(h['image']['src'], root, 1200)}" alt="{e(h['image']['alt'])}">
+      <span>{e(h['image']['caption'])} →</span>
+    </a>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Selected work</h2><a href="{link(root, 'work/')}">All projects →</a></div>
+    <div class="grid grid-3">{''.join(card(p, root) for p in featured)}</div>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head"><h2>What I do</h2></div>
+    <div class="grid grid-4">{services}</div>
+    <div class="industries"><p>Trusted in</p><ul>{inds}</ul></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>What clients say</h2><a href="{link(root, 'about/#testimonials')}">More testimonials →</a></div>
+    <div class="grid grid-3 quotes">{tq}</div>
+  </div>
+</section>
+{cta(root)}"""
+    write("index.html", page("", body, root))
+
+
+# ---------- Work ----------
+def build_work():
+    root = "../"
+    chips = "".join(f'<a href="#{c["id"]}">{e(c["name"])}</a>' for c in categories)
+    sections = ""
+    for c in categories:
+        items = [p for p in projects if p["category"] == c["id"]]
+        items.sort(key=lambda p: (not p.get("case_study"), p.get("featured") or 99))
+        sections += f"""<section class="section work-section" id="{c['id']}">
+  <div class="wrap">
+    <div class="section-head stack"><h2>{e(c['title'])}</h2><p>{e(c['intro'])}</p></div>
+    <div class="grid grid-3">{''.join(card(p, root) for p in items)}</div>
+  </div>
+</section>"""
+    body = f"""<section class="page-head">
+  <div class="wrap">
+    <h1>Work</h1>
+    <p class="lead">A selection of branding, print, advertising and illustration projects from more than two decades of client work.</p>
+    <nav class="chips" aria-label="Categories">{chips}</nav>
+  </div>
+</section>
+{sections}
+{cta(root)}"""
+    write("work/index.html", page("Work", body, root, current="work",
+          description="Branding, brochures, annual reports, advertising and illustration by Chicago designer Nathalie Gribinski."))
+
+
+# ---------- Project pages ----------
+def build_projects():
+    root = "../../"
+    order = []
+    for c in categories:
+        order += [p for p in projects if p["category"] == c["id"]]
+    for i, p in enumerate(order):
+        cat = next(c for c in categories if c["id"] == p["category"])
+        if p.get("case_study"):
+            text = "".join(
+                f'<div class="cs-block"><h2>{e(s["heading"])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in s["text"]) + "</div>"
+                for s in p["sections"]
+            )
+        else:
+            text = "".join(f"<p>{e(t)}</p>" for t in p["body"])
+        fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
+        imgs = "".join(
+            f'<figure class="shot{fit}"><img src="{img_url(im["src"], root, 2000)}" alt="{e(im["alt"])}" loading="lazy"></figure>'
+            for im in p["images"]
+        )
+        extra = ""
+        if p.get("flipbook"):
+            extra += f'<p><a class="btn btn-ghost" href="{e(p["flipbook"]["url"])}" rel="noopener" target="_blank">{e(p["flipbook"]["label"])} ↗</a></p>'
+        q = quote_block(quotes[p["testimonial"]], "quote-large") if p.get("testimonial") else ""
+        nxt = order[(i + 1) % len(order)]
+        related = by_slug.get(p.get("related", ""))
+        rel = f'<p class="related">Related: <a href="{link(root, "work/" + related["slug"] + "/")}">{e(related["title"])}</a></p>' if related else ""
+        body = f"""<article class="project{' case-study' if p.get('case_study') else ''}">
+  <div class="wrap">
+    <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a></p>
+    <header class="project-head">
+      <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
+      <h1>{e(p['title'])}</h1>
+      <p class="lead">{e(p['summary'])}</p>
+      <dl class="meta"><div><dt>Industry</dt><dd>{e(p['industry'])}</dd></div><div><dt>Work</dt><dd>{e(p['deliverable'])}</dd></div></dl>
+    </header>
+    <div class="project-body">
+      <div class="project-text">{text}{extra}{rel}</div>
+      <div class="shots">{imgs}</div>
+    </div>
+    {q}
+    <nav class="next"><span>Next project</span><a href="{link(root, 'work/' + nxt['slug'] + '/')}">{e(nxt['title'])} →</a></nav>
+  </div>
+</article>
+{cta(root)}"""
+        write(f"work/{p['slug']}/index.html", page(p["title"], body, root, current="work",
+              description=f"{p['title']}: {p['deliverable'].lower()} by Nathalie Gribinski. {p['summary']}"))
+
+
+# ---------- About ----------
+def build_about():
+    root = "../"
+    a = site["about"]
+    steps = "".join(f'<li><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p></li>' for s in a["process"])
+    tq = "".join(quote_block(t) for t in site["testimonials"])
+    body = f"""<section class="page-head">
+  <div class="wrap about">
+    <div class="about-text">
+      <h1>About</h1>
+      <p class="lead">{e(a['lead'])}</p>
+      {''.join(f'<p>{e(t)}</p>' for t in a['body'])}
+      <p><a class="btn" href="{link(root, 'contact/')}">Start a project</a></p>
+    </div>
+    <img class="portrait" src="{img_url(a['portrait']['src'], root, 1000)}" alt="{e(a['portrait']['alt'])}">
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head"><h2>How I work</h2></div>
+    <ol class="process">{steps}</ol>
+  </div>
+</section>
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head"><h2>Testimonials</h2></div>
+    <div class="masonry">{tq}</div>
+  </div>
+</section>
+{cta(root)}"""
+    write("about/index.html", page("About", body, root, current="about",
+          description="Nathalie Gribinski is a Chicago graphic designer and illustrator with 20+ years of experience, originally from Paris."))
+
+
+# ---------- Contact ----------
+def build_contact():
+    root = "../"
+    body = f"""<section class="page-head">
+  <div class="wrap contact">
+    <div>
+      <h1>Let's talk about your project</h1>
+      <p class="lead">Tell me a little about what you need, and we can take it from there.</p>
+      <p>My email: <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>.</p>
+      <p>Based in {e(site['location'])}, working with clients anywhere.</p>
+    </div>
+    <div class="form">
+      <h2>Email me</h2>
+      <p>A few lines are plenty: what you need, roughly when, and anything you already have (a logo, text, photos).</p>
+      <p><a class="btn" href="mailto:{e(site['email'])}?subject=New%20project">Write to me</a></p>
+      <p class="small">Or connect on <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </div>
+</section>"""
+    write("contact/index.html", page("Contact", body, root, current="contact",
+          description="Contact Chicago graphic designer Nathalie Gribinski about branding, print, advertising or illustration."))
+
+
+def build_404():
+    write("404.html", page("Page not found", """<section class="page-head"><div class="wrap narrow">
+<h1>Page not found</h1><p class="lead">That page has moved or no longer exists.</p>
+<p><a class="btn" href="/work/">See my work</a></p></div></section>""", "/"))
+
+
+def redirect_page(target):
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>This page has moved</title><link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}"><meta name="robots" content="noindex"></head>
+<body><p>This page has moved to <a href="{target}">{target}</a>.</p></body></html>"""
+
+
+def build_redirects():
+    """Old Squarespace addresses keep working: each one becomes a tiny page that forwards to the new page."""
+    moves = {"branding": "work/#branding", "marketing": "work/#marketing",
+             "advertisingnew": "work/#advertising", "illustrations": "work/#illustration",
+             "testimonials": "about/#testimonials"}
+    for old in ["new-page-1-3", "new-page-1-4-2-1", "new-page-3-1", "new-page-1-4", "new-page-5-1", "new-page-96-1"]:
+        moves[old] = "work/"  # broken links from the old home page carousel
+    for p in projects:
+        for old in p.get("old", []):
+            moves[old] = f"work/{p['slug']}/"
+    for old, new in moves.items():
+        write(f"{old}/index.html", redirect_page("../" + new))
+    sm = "".join(f"<url><loc>{site['url']}/{u}</loc></url>" for u in
+                 ["", "work/", "about/", "contact/"] + [f"work/{p['slug']}/" for p in projects])
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}/sitemap.xml\n")
+    (OUT / ".nojekyll").write_text("")
+
+
+if __name__ == "__main__":
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "static", OUT / "static")
+    if (ROOT / "images").exists():
+        shutil.copytree(ROOT / "images", OUT / "images")
+    build_home(); build_work(); build_projects(); build_about(); build_contact(); build_404(); build_redirects()
+    print(f"Built {len(projects)} projects into {OUT.name}/")
