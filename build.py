@@ -252,9 +252,11 @@ def build_projects():
         else:
             text = "".join(f"<p>{e(t)}</p>" for t in p["body"])
         fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
+        # logo projects: only the logo itself (first picture) sits on a white square;
+        # business cards, stationery and photos are shown on their own, untrimmed
         imgs = "".join(
-            f'<figure class="shot{fit}"><img src="{img_url(im["src"], root, 2000, bool(fit))}" alt="{e(im["alt"])}" loading="lazy"></figure>'
-            for im in p["images"]
+            f'<figure class="shot{fit if n == 0 else (" card" if fit else "")}"><img src="{img_url(im["src"], root, 2000, bool(fit) and n == 0)}" alt="{e(im["alt"])}" loading="lazy"></figure>'
+            for n, im in enumerate(p["images"])
         )
         extra = ""
         if p.get("flipbook"):
