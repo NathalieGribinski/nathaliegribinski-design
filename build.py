@@ -424,6 +424,9 @@ def build_about():
 # ---------- Contact ----------
 def build_contact():
     root = "../"
+    # a "book a call" link appears once site.json has one (e.g. a Calendly address)
+    booking = (f', <a href="{e(site["booking"])}" rel="noopener" target="_blank">book a 15-minute call</a>'
+               if site.get("booking") else "")
     body = f"""<section class="page-head">
   <div class="wrap contact">
     <div class="contact-text">
@@ -434,12 +437,34 @@ def build_contact():
         <p>Based in {e(site['location'])}, working with clients anywhere.</p>
       </div>
     </div>
-    <div class="form">
-      <h2>Email me</h2>
-      <p>A few lines are plenty: what you need, roughly when, and anything you already have (a logo, text, photos).</p>
-      <p><a class="btn" href="mailto:{e(site['email'])}?subject=New%20project">Write to me</a></p>
-      <p class="small">Or connect on <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>.</p>
-    </div>
+    <form class="form" id="project-form" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">
+      <h2>Tell me about your project</h2>
+      <div class="row">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row">
+        <label>What do you need?
+          <select name="type">
+            <option>Logo &amp; identity</option><option>Brochure or report</option><option>Advertising</option>
+            <option>Illustration</option><option>Something else</option>
+          </select></label>
+        <label>When do you need it?<input name="when" placeholder="e.g. by March, or no rush"></label>
+      </div>
+      <label>A few words about the project<textarea name="message" rows="5" placeholder="What it's for, who it's for, and anything you already have (a logo, text, photos)." required></textarea></label>
+      <button class="btn" type="submit">Send</button>
+      <p class="small">This opens your email app with your message ready to send. You can also write to <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>{booking}, or connect on <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>.</p>
+    </form>
+    <script>
+    document.getElementById('project-form').addEventListener('submit', function (ev) {{
+      ev.preventDefault();
+      var f = ev.target, v = function (n) {{ return f.elements[n].value.trim(); }};
+      var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nProject: ' + v('type') +
+                 '\nTiming: ' + (v('when') || '-') + '\n\n' + v('message');
+      location.href = 'mailto:{e(site['email'])}?subject=' + encodeURIComponent('New project: ' + v('type')) +
+                      '&body=' + encodeURIComponent(body);
+    }});
+    </script>
   </div>
 </section>"""
     write("contact/index.html", page("Contact", body, root, current="contact", path="contact/",
