@@ -586,3 +586,6 @@ main .btn:not(.btn-small) { font-size: 17px; }
 
 /* buttons under text get more breathing room */
 main p:has(> .btn) { margin-top: 32px; }
+
+/* zoom viewer: transparent artwork (e.g. the CircEsteem trees) sits on the page beige, not on the dark overlay */
+.lb:not(.lb-logo) .lb-img { background: var(--bg); }
