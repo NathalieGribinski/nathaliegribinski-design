@@ -70,7 +70,6 @@
     big.style.width = frame.style.width = frame.style.height = '';
     fitSize();
     count.textContent = imgs.length > 1 ? (i + 1) + ' / ' + imgs.length : '';
-    box.querySelector('.lb-prev').hidden = box.querySelector('.lb-next').hidden = imgs.length < 2;
   }
   function open(n) {
     last = document.activeElement;
@@ -130,13 +129,26 @@
   frame.addEventListener('click', function (e) { e.stopPropagation(); if (!moved) zoom(e); moved = false; });
   stage.addEventListener('click', function (e) { if (e.target === stage) close(); });
   box.querySelector('.lb-close').addEventListener('click', close);
-  box.querySelector('.lb-prev').addEventListener('click', function () { show(i - 1); });
-  box.querySelector('.lb-next').addEventListener('click', function () { show(i + 1); });
+  // past the first or last picture, the arrows carry on into the previous / next project
+  var pn = document.querySelectorAll('.crumb-pn a');
+  function step(d) {
+    var t = i + d;
+    if (t >= 0 && t < imgs.length) return show(t);
+    var a = pn[d < 0 ? 0 : pn.length - 1];
+    if (!a) return show((t + imgs.length) % imgs.length);
+    location.href = a.href.split('#')[0] + (d < 0 ? '#zoom-last' : '#zoom-first');
+  }
+  box.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { step(1); });
+  if (location.hash === '#zoom-first' || location.hash === '#zoom-last') {
+    open(location.hash === '#zoom-last' ? imgs.length - 1 : 0);
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   document.addEventListener('keydown', function (e) {
     if (box.hidden) return;
     if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft') show(i - 1);
-    else if (e.key === 'ArrowRight') show(i + 1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
   });
   // swipe between pictures on phones (only when not zoomed)
   var tx = null;
@@ -144,7 +156,7 @@
   stage.addEventListener('touchend', function (e) {
     if (tx === null || box.classList.contains('zoomed')) return;
     var dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
     tx = null;
   }, { passive: true });
 })();
