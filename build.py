@@ -318,8 +318,10 @@ def build_about():
     <div class="about-text">
       <h1>About</h1>
       <p class="lead">{e(a['lead'])}</p>
+      <div class="about-more">
       {''.join(f'<p>{e(t)}</p>' for t in a['body'])}
       <p><a class="btn" href="{link(root, 'contact/')}">Start a project</a></p>
+      </div>
     </div>
     <img class="portrait" src="{img_url(a['portrait']['src'], root, 1000)}" alt="{e(a['portrait']['alt'])}">
   </div>
