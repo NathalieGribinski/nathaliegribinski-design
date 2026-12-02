@@ -400,3 +400,7 @@ html.lb-open { overflow: hidden; }
 
 /* Back link and next-project link together at the top left */
 .ph-top .crumbs { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+/* Next project's title on the right, level with the back link */
+.ph-top .crumbs { justify-content: space-between; }
+.crumb-next { text-align: right; }
+@media (min-width: 981px) { .ph-top .crumbs { grid-column: 1 / -1; } }
