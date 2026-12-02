@@ -603,3 +603,7 @@ main p:has(> .btn) { margin-top: 32px; }
    (multiply lets the logo files' own white background melt into the beige) */
 .lb.lb-logo .lb-frame { background: transparent; }
 .lb.lb-logo .lb-frame .lb-img { mix-blend-mode: multiply; }
+
+/* zoom viewer: logos 30% bigger (58% -> 75.4% of their square) */
+.lb.lb-logo .lb-frame .lb-img { max-width: 75.4%; max-height: 75.4%; }
+.lb.lb-logo.zoomed .lb-frame .lb-img { width: 75.4%; }
