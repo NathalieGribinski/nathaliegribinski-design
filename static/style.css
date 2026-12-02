@@ -499,3 +499,8 @@ html.lb-open { overflow: hidden; }
 /* Footer: the same warm beige as the menu bar, a touch lighter */
 .site-footer { background: #d6cab7; border-top-color: #c6b8a2; color: #4f4842; }
 .site-footer a { color: #8f380b; }
+
+/* Menu bar and footer: one shared color, the menu beige a touch lighter */
+:root { --chrome: #d6cab7; --chrome-line: #c6b8a2; }
+.site-header { background: var(--chrome); border-bottom-color: var(--chrome-line); }
+.site-footer { background: var(--chrome); border-top-color: var(--chrome-line); }
