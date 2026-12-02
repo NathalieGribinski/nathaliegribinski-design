@@ -577,3 +577,9 @@ main .btn:not(.btn-small) { font-size: 17px; }
 
 /* "Have a project in mind?" 10% smaller */
 .cta h2 { font-size: clamp(1.44rem, 2.7vw, 1.98rem); }
+
+/* project pictures: more room between them, with a fine line centered in each gap */
+.shots { gap: 64px; }
+.shots > * + * { position: relative; overflow: visible; }
+.shots > * + *::before { content: ""; position: absolute; left: 0; right: 0; top: -32px; border-top: 1px solid var(--line); pointer-events: none; }
+@media (max-width: 980px) { .shots { gap: 48px; } .shots > * + *::before { top: -24px; } }
