@@ -401,7 +401,7 @@ def build_about():
       <p><a class="btn" href="{link(root, 'contact/#start')}">Start a project</a></p>
       </div>
     </div>
-    <img class="portrait" src="{img_url(a['portrait']['src'], root, 1000)}" alt="{e(a['portrait']['alt'])}">
+    <a class="portrait-link" href="{link(root, 'contact/#me')}" aria-label="Contact Nathalie"><img class="portrait" id="me" src="{img_url(a['portrait']['src'], root, 1000)}" alt="{e(a['portrait']['alt'])}"></a>
   </div>
 </section>
 <section class="section section-tint">
@@ -435,7 +435,7 @@ def build_contact():
       <div class="contact-more">
         <p>My email: <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>.</p>
         <p>Based in {e(site['location'])}, working with clients anywhere.</p>
-        <img class="contact-photo" src="{img_url('a7e42cad-local/nathalie-portrait.jpg', root, 1000)}" alt="Nathalie Gribinski" loading="lazy">
+        <a class="portrait-link" href="{link(root, 'about/#me')}" aria-label="About Nathalie"><img class="contact-photo" id="me" src="{img_url('a7e42cad-local/nathalie-portrait.jpg', root, 1000)}" alt="Nathalie Gribinski" loading="lazy"></a>
       </div>
     </div>
     <form class="form" id="start" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">

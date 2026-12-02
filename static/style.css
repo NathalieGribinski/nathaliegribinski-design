@@ -653,3 +653,9 @@ main p:has(> .btn) { margin-top: 32px; }
   .contact-text .lead { order: 2; margin-top: 0; }
   .contact-more p { order: 3; }
 }
+
+/* the two portraits link to each other: About <-> Contact */
+.portrait-link { display: contents; }
+.portrait-link img { cursor: pointer; transition: opacity .2s; }
+.portrait-link:hover img { opacity: .92; }
+#me { scroll-margin-top: 96px; }
