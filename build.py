@@ -22,6 +22,7 @@ PREVIEW = "--preview" in sys.argv          # explicit index.html links, for prev
 OUT = ROOT / ("preview" if PREVIEW else "dist")
 
 import hashlib
+JS_VERSION = hashlib.md5((ROOT / "static/lightbox.js").read_bytes()).hexdigest()[:8]
 CSS_VERSION = hashlib.md5((ROOT / "static/style.css").read_bytes()).hexdigest()[:8]  # new styles always load
 
 site = json.loads((ROOT / "content/site.json").read_text())
@@ -114,6 +115,7 @@ def page(title, body, root, description=None, current=""):
     <p class="footer-copy">© {year} {e(site['name'])}</p>
   </div>
 </footer>
+<script src="{root}static/lightbox.js?v={JS_VERSION}" defer></script>
 </body>
 </html>
 """

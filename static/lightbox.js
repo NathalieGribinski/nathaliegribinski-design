@@ -1,0 +1,101 @@
+/* Click any picture on a project page to see it large.
+   Click the large picture to zoom in further; drag or scroll to move around.
+   Arrows / swipe move between pictures; Esc, X or a click on the dark area closes. */
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot img'));
+  if (!imgs.length) return;
+  var box = document.createElement('div');
+  box.className = 'lb';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Enlarged picture');
+  box.hidden = true;
+  box.innerHTML =
+    '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
+    '<button class="lb-btn lb-close" aria-label="Close">×</button>' +
+    '<button class="lb-btn lb-prev" aria-label="Previous picture">‹</button>' +
+    '<button class="lb-btn lb-next" aria-label="Next picture">›</button>' +
+    '<p class="lb-count"></p>';
+  document.body.appendChild(box);
+  var stage = box.querySelector('.lb-stage'), big = box.querySelector('.lb-img');
+  var count = box.querySelector('.lb-count'), i = 0, last = null;
+
+  function show(n) {
+    i = (n + imgs.length) % imgs.length;
+    var src = imgs[i];
+    big.src = src.currentSrc || src.src;
+    big.alt = src.alt;
+    box.classList.toggle('lb-logo', !!src.closest('.fit-contain'));
+    box.classList.remove('zoomed');
+    big.style.width = '';
+    count.textContent = imgs.length > 1 ? (i + 1) + ' / ' + imgs.length : '';
+    box.querySelector('.lb-prev').hidden = box.querySelector('.lb-next').hidden = imgs.length < 2;
+  }
+  function open(n) {
+    last = document.activeElement;
+    show(n);
+    box.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    box.querySelector('.lb-close').focus();
+  }
+  function close() {
+    box.hidden = true;
+    document.documentElement.classList.remove('lb-open');
+    if (last) last.focus();
+  }
+  function zoom(e) {
+    var on = !box.classList.contains('zoomed');
+    var r = big.getBoundingClientRect();
+    var fx = e ? (e.clientX - r.left) / r.width : .5, fy = e ? (e.clientY - r.top) / r.height : .5;
+    big.style.width = on ? Math.max(r.width * 2.2, big.naturalWidth) + 'px' : '';
+    box.classList.toggle('zoomed', on);
+    if (on) {
+      stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
+      stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2;
+    }
+  }
+
+  imgs.forEach(function (im, n) {
+    var fig = im.closest('.shot');
+    fig.tabIndex = 0;
+    fig.setAttribute('role', 'button');
+    fig.setAttribute('aria-label', 'Enlarge picture: ' + (im.alt || (n + 1)));
+    fig.addEventListener('click', function () { open(n); });
+    fig.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); }
+    });
+  });
+
+  var moved = false, sx, sy, sl, st, down = false;
+  big.addEventListener('mousedown', function (e) {
+    down = true; moved = false; sx = e.clientX; sy = e.clientY; sl = stage.scrollLeft; st = stage.scrollTop;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!down || !box.classList.contains('zoomed')) return;
+    if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 4) moved = true;
+    stage.scrollLeft = sl - (e.clientX - sx);
+    stage.scrollTop = st - (e.clientY - sy);
+  });
+  window.addEventListener('mouseup', function () { down = false; });
+  big.addEventListener('click', function (e) { e.stopPropagation(); if (!moved) zoom(e); moved = false; });
+  stage.addEventListener('click', function (e) { if (e.target === stage) close(); });
+  box.querySelector('.lb-close').addEventListener('click', close);
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(i - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(i + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+  // swipe between pictures on phones (only when not zoomed)
+  var tx = null;
+  stage.addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (tx === null || box.classList.contains('zoomed')) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    tx = null;
+  }, { passive: true });
+})();
