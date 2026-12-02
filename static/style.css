@@ -252,3 +252,24 @@ p { margin: 0 0 1em; }
   .shot.fit-contain { padding: 20px; max-width: 360px; }
   .shot.fit-contain img { max-height: none; }
 }
+
+/* Project page layout: title on top left; pictures start level with the gray intro line */
+.project-body { display: grid; grid-template-columns: minmax(280px, 1fr) 1.6fr; grid-template-rows: auto 1fr; column-gap: clamp(28px, 5vw, 64px); row-gap: 0; padding-top: 16px; }
+.ph-top { grid-column: 1; grid-row: 1; }
+.ph-top .crumbs { margin-bottom: 16px; }
+.ph-top h1 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: .4em; }
+.project-text { grid-column: 1; grid-row: 2; }
+.project-text .meta { margin: 0 0 32px; }
+.shots { grid-column: 2; grid-row: 2; align-self: start; }
+@media (max-width: 980px) {
+  .project-body { display: flex; flex-direction: column; gap: 0; }
+  .project-text { display: block; }
+  .ph-top { order: 0; }
+  .shots { order: 1; margin-bottom: 32px; }
+  .project-text { order: 2; }
+}
+@media (min-width: 981px) {
+  .project { padding-top: 24px; }
+  .shot { height: max(440px, min(calc(100vh - 340px), 760px)); }
+  .shot.fit-contain { height: auto; }
+}

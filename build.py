@@ -261,14 +261,14 @@ def build_projects():
         body = f"""<article class="project{' case-study' if p.get('case_study') else ''}">
   <div class="wrap">
     <div class="project-body">
-      <div class="project-text">
+      <div class="ph-top">
         <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a></p>
-        <header class="project-head">
-          <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
-          <h1>{e(p['title'])}</h1>
-          <p class="lead">{e(p['summary'])}</p>
-          <dl class="meta"><div><dt>Industry</dt><dd>{e(p['industry'])}</dd></div><div><dt>Work</dt><dd>{e(p['deliverable'])}</dd></div></dl>
-        </header>
+        <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
+        <h1>{e(p['title'])}</h1>
+      </div>
+      <div class="project-text">
+        <p class="lead">{e(p['summary'])}</p>
+        <dl class="meta"><div><dt>Industry</dt><dd>{e(p['industry'])}</dd></div><div><dt>Work</dt><dd>{e(p['deliverable'])}</dd></div></dl>
         {text}{extra}{rel}
       </div>
       <div class="shots">{imgs}</div>
