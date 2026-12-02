@@ -391,3 +391,8 @@ html.lb-open { overflow: hidden; }
 .shot.fit-contain { width: min(100%, 420px); }
 @media (min-width: 981px) { .shot.fit-contain { width: min(100%, 420px); } }
 .shot.card img { max-width: min(100%, 560px); box-shadow: 0 1px 3px rgba(35, 32, 29, .12), 0 6px 18px rgba(35, 32, 29, .08); }
+
+/* Logo square: same width as the cards on the page (560px), more white space around the logo */
+.shot.fit-contain { width: min(100%, 560px); }
+@media (min-width: 981px) { .shot.fit-contain { width: min(100%, 560px); } }
+.shot.fit-contain img { max-width: 58%; max-height: 58%; }
