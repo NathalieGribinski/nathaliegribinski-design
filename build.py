@@ -280,8 +280,11 @@ def build_projects():
         if p.get("flipbook"):
             extra += f'<p><a class="btn btn-ghost" href="{e(p["flipbook"]["url"])}" rel="noopener" target="_blank">{e(p["flipbook"]["label"])} ↗</a></p>'
         q = quote_block(quotes[p["testimonial"]], "quote-large") if p.get("testimonial") else ""
-        nxt = order[(i + 1) % len(order)]
-        prv = order[(i - 1) % len(order)]
+        # previous / next stay inside the project's own category and loop around
+        same = [x for x in order if x["category"] == p["category"]]
+        k = same.index(p)
+        nxt = same[(k + 1) % len(same)]
+        prv = same[(k - 1) % len(same)]
         related = by_slug.get(p.get("related", ""))
         rel = f'<p class="related">Related: <a href="{link(root, "work/" + related["slug"] + "/")}">{e(related["title"])}</a></p>' if related else ""
         body = f"""<article class="project{' case-study' if p.get('case_study') else ''}">
