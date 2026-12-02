@@ -478,3 +478,7 @@ html.lb-open { overflow: hidden; }
 .cta p { color: #4a423a; }
 .cta .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
 .cta .btn:hover { background: #8f380b; border-color: #8f380b; color: #fff; }
+
+/* Menu bar: same darker beige as the contact band */
+.site-header { background: rgba(205, 191, 169, .96); border-bottom-color: #bfb09a; }
+.nav a:not(.btn):hover, .nav a[aria-current="page"] { color: #86340a; }
