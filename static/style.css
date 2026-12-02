@@ -470,3 +470,4 @@ html.lb-open { overflow: hidden; }
 .flip-hint { margin-top: 10px; font-size: .8rem; letter-spacing: .04em; color: var(--muted); }
 .shot.flip:hover .flip-hint { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+.lb.no-zoom .lb-img, .lb.no-zoom .lb-frame { cursor: default; }

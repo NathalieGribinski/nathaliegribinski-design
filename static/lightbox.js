@@ -34,10 +34,10 @@
   function show(n) {
     i = (n + imgs.length) % imgs.length;
     var src = imgs[i];
-    big.src = src.currentSrc || src.src;
+    big.src = src.getAttribute('data-full') || src.currentSrc || src.src;
     big.alt = src.alt;
     box.classList.toggle('lb-logo', !!src.closest('.fit-contain'));
-    box.classList.remove('zoomed');
+    box.classList.remove('zoomed', 'no-zoom');
     big.style.width = frame.style.width = frame.style.height = '';
     count.textContent = imgs.length > 1 ? (i + 1) + ' / ' + imgs.length : '';
     box.querySelector('.lb-prev').hidden = box.querySelector('.lb-next').hidden = imgs.length < 2;
@@ -59,8 +59,12 @@
     var logo = box.classList.contains('lb-logo');
     var r = (logo ? frame : big).getBoundingClientRect();
     var fx = e ? (e.clientX - r.left) / r.width : .5, fy = e ? (e.clientY - r.top) / r.height : .5;
-    if (logo) frame.style.width = frame.style.height = on ? (r.width * 2.2) + 'px' : '';
-    else big.style.width = on ? Math.max(r.width * 2.2, big.naturalWidth) + 'px' : '';
+    // never enlarge past the picture's real pixels, so it stays crisp
+    var room = big.naturalWidth / big.getBoundingClientRect().width;
+    if (on && room < 1.15) { box.classList.add('no-zoom'); return; }
+    var scale = Math.min(room, 2.5);
+    if (logo) frame.style.width = frame.style.height = on ? (r.width * scale) + 'px' : '';
+    else big.style.width = on ? (r.width * scale) + 'px' : '';
     box.classList.toggle('zoomed', on);
     if (on) {
       stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;

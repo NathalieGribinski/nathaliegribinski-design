@@ -47,6 +47,8 @@ def img_url(src, root, width=1500, trimmed=False):
     name = local_name(src)
     stem = name.rsplit(".", 1)[0] + ("-trim" if trimmed else "")
     web = f"{stem}-800.webp" if width <= 1000 else f"{stem}.webp"
+    if width > 2000 and (ROOT / "images" / "web" / f"{stem}-full.webp").exists():
+        web = f"{stem}-full.webp"  # largest copy, for the zoom viewer
     if (ROOT / "images" / "web" / web).exists():
         return f"{root}images/web/{web}"
     if (ROOT / "images" / name).exists():
@@ -268,7 +270,10 @@ def build_projects():
                 )
                 n += 2
                 continue
-            figs.append(f'<figure class="shot{fit if n == 0 else (" card" if fit else "")}"><img src="{img_url(im["src"], root, 2000, bool(fit) and n == 0)}" alt="{e(im["alt"])}" loading="lazy"></figure>')
+            # logo projects: the logo sits on its white square; other pictures (T-shirts, stationery, photos)
+            # are shown on their own and fill the picture column
+            cls = (fit if n == 0 else "")
+            figs.append(f'<figure class="shot{cls}"><img src="{img_url(im["src"], root, 2000, bool(fit) and n == 0)}" data-full="{img_url(im["src"], root, 3000, bool(fit) and n == 0)}" alt="{e(im["alt"])}" loading="lazy"></figure>')
             n += 1
         imgs = "".join(figs)
         extra = ""
