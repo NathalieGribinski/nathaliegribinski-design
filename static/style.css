@@ -495,3 +495,7 @@ html.lb-open { overflow: hidden; }
   .contact-more { grid-row: 3; }
   .contact .form { grid-column: 2; grid-row: 2 / span 2; align-self: start; margin-top: calc(var(--lead-fs) * 0.4475); }
 }
+
+/* Footer: the same warm beige as the menu bar, a touch lighter */
+.site-footer { background: #d6cab7; border-top-color: #c6b8a2; color: #4f4842; }
+.site-footer a { color: #8f380b; }
