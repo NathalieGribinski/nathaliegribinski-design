@@ -598,3 +598,8 @@ main p:has(> .btn) { margin-top: 32px; }
 .lb:not(.zoomed) .lb-img { max-width: 80%; max-height: 80%; }
 .lb.lb-logo .lb-frame .lb-img { max-width: 58%; max-height: 58%; }
 .lb.lb-logo:not(.zoomed) .lb-frame { width: min(80%, calc((100vh - 112px) * .8)); }
+
+/* zoom viewer: logos sit straight on the beige, without the white square
+   (multiply lets the logo files' own white background melt into the beige) */
+.lb.lb-logo .lb-frame { background: transparent; }
+.lb.lb-logo .lb-frame .lb-img { mix-blend-mode: multiply; }
