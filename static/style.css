@@ -607,3 +607,6 @@ main p:has(> .btn) { margin-top: 32px; }
 /* zoom viewer: logos 30% bigger (58% -> 75.4% of their square) */
 .lb.lb-logo .lb-frame .lb-img { max-width: 75.4%; max-height: 75.4%; }
 .lb.lb-logo.zoomed .lb-frame .lb-img { width: 75.4%; }
+/* and another 20% (75.4% -> 90.5%) */
+.lb.lb-logo .lb-frame .lb-img { max-width: 90.5%; max-height: 90.5%; }
+.lb.lb-logo.zoomed .lb-frame .lb-img { width: 90.5%; }
