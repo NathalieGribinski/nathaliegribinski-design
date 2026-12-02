@@ -574,3 +574,6 @@ main .btn:not(.btn-small) { font-size: 17px; }
 
 /* Contact title on one line on desktop, across the full width */
 @media (min-width: 981px) { .contact-text h1 { grid-column: 1 / -1; white-space: nowrap; } }
+
+/* "Have a project in mind?" 10% smaller */
+.cta h2 { font-size: clamp(1.44rem, 2.7vw, 1.98rem); }
