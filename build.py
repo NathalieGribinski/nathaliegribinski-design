@@ -84,8 +84,52 @@ def link(root, path):
     return root + path
 
 
-def page(title, body, root, description=None, current=""):
+def abs_img(src, logo=False):
+    """Social preview picture (Facebook, LinkedIn, iMessage...): a 1200x630 JPEG made from the
+    original; logos are centered on white. Falls back to the web picture if that can't be made."""
+    name = local_name(src).rsplit(".", 1)[0]
+    out = OUT / "og" / f"{name}.jpg"
+    try:
+        if not out.exists():
+            from PIL import Image, ImageOps
+            im = Image.open(ROOT / "images" / local_name(src))
+            im = im.convert("RGBA")
+            if logo:
+                bg = Image.new("RGBA", (1200, 630), (255, 255, 255, 255))
+                from PIL import ImageChops
+                flat = Image.new("RGBA", im.size, (255, 255, 255, 255))
+                flat.alpha_composite(im)
+                ink = ImageChops.difference(flat.convert("RGB"), Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 24 else 0)
+                im = flat.crop(ink.getbbox() or (0, 0, im.width, im.height))
+                im.thumbnail((720, 380))
+                bg.alpha_composite(im, ((1200 - im.width) // 2, (630 - im.height) // 2))
+                im = bg
+            else:
+                flat = Image.new("RGBA", im.size, (230, 223, 211, 255))
+                flat.alpha_composite(im)
+                im = ImageOps.fit(flat, (1200, 630), centering=(0.5, 0.4))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            im.convert("RGB").save(out, "JPEG", quality=85, optimize=True)
+        return f"{site['url']}/og/{out.name}"
+    except Exception:
+        u = img_url(src, "", 1500)
+        return u if u.startswith("http") else f"{site['url']}/{u}"
+
+
+def person_ld():
+    """Tells Google who the site belongs to and what she does."""
+    import json as _j
+    d = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": site["name"],
+         "description": site["description"], "url": site["url"], "image": abs_img(site["about"]["portrait"]["src"]),
+         "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US"},
+         "founder": {"@type": "Person", "name": site["name"], "jobTitle": "Graphic designer and illustrator", "sameAs": [site["linkedin"]]}}
+    return '\n<script type="application/ld+json">' + _j.dumps(d) + '</script>'
+
+
+def page(title, body, root, description=None, current="", path="", image=None, extra_head="", logo=False):
     desc = e(description or site["description"])
+    url = f"{site['url']}/{path}"
+    og_img = e(abs_img(image or site["hero"]["image"]["src"], logo))
     full_title = e(title + " | " + site["name"] if title else site["name"] + " | " + site["role"].capitalize())
     here = ' aria-current="page"'
     nav = "".join(
@@ -102,6 +146,12 @@ def page(title, body, root, description=None, current=""):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{e(site['name'])}">
+<meta property="og:image" content="{og_img}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">{extra_head}
 <link rel="icon" href="{img_url(site['mark']['src'], root, 100)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,7 +276,7 @@ def build_home():
   </div>
 </section>
 {cta(root)}"""
-    write("index.html", page("", body, root))
+    write("index.html", page("", body, root, extra_head=person_ld()))
 
 
 # ---------- Work ----------
@@ -259,7 +309,7 @@ def build_work():
 </section>
 {sections}
 {cta(root)}"""
-    write("work/index.html", page("Work", body, root, current="work",
+    write("work/index.html", page("Work", body, root, current="work", path="work/",
           description="Branding, brochures, annual reports, advertising and illustration by Chicago designer Nathalie Gribinski."))
 
 
@@ -331,7 +381,7 @@ def build_projects():
   </div>
 </article>
 {cta(root)}"""
-        write(f"work/{p['slug']}/index.html", page(p["title"], body, root, current="work",
+        write(f"work/{p['slug']}/index.html", page(p["title"], body, root, current="work", path=f"work/{p['slug']}/", image=p["thumb"]["src"], logo=p["thumb"].get("fit") == "contain",
               description=f"{p['title']}: {p['deliverable'].lower()} by Nathalie Gribinski. {p['summary']}"))
 
 
@@ -367,7 +417,7 @@ def build_about():
   </div>
 </section>
 {cta(root)}"""
-    write("about/index.html", page("About", body, root, current="about",
+    write("about/index.html", page("About", body, root, current="about", path="about/", image=site["about"]["portrait"]["src"],
           description="Nathalie Gribinski is a Chicago graphic designer and illustrator with 20+ years of experience, originally from Paris."))
 
 
@@ -392,7 +442,7 @@ def build_contact():
     </div>
   </div>
 </section>"""
-    write("contact/index.html", page("Contact", body, root, current="contact",
+    write("contact/index.html", page("Contact", body, root, current="contact", path="contact/",
           description="Contact Chicago graphic designer Nathalie Gribinski about branding, print, advertising or illustration."))
 
 
