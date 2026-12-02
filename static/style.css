@@ -273,3 +273,25 @@ p { margin: 0 0 1em; }
   .shot { height: max(440px, min(calc(100vh - 340px), 760px)); }
   .shot.fit-contain { height: auto; }
 }
+
+/* ===== Project pages (final layout) =====
+   Desktop: all text in the left column, pictures large in the right column,
+   both starting 70px below the header. */
+@media (min-width: 981px) {
+  .project { padding-top: 70px; }
+  .project-body {
+    display: grid; grid-template-columns: minmax(300px, 1fr) 2fr;
+    grid-template-rows: auto 1fr; column-gap: clamp(32px, 4vw, 56px); row-gap: 0; padding-top: 0;
+  }
+  .ph-top { grid-column: 1; grid-row: 1; }
+  .project-text { grid-column: 1; grid-row: 2; display: block; position: static; }
+  .shots { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 0; }
+  .ph-top .crumbs { margin: 0 0 16px; line-height: 1.2; }
+  .shot { height: max(480px, min(calc(100vh - 170px), 900px)); }
+  .shot.fit-contain { height: auto; max-width: 640px; }
+}
+/* Titles 20% smaller */
+.ph-top h1 { font-size: clamp(1.6rem, 2.9vw, 2.4rem); }
+@media (min-width: 981px) {
+  .shot.fit-contain img { max-height: calc(100vh - 210px); width: auto; }
+}

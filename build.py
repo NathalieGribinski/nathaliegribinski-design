@@ -21,6 +21,9 @@ CDN = "https://images.squarespace-cdn.com/content/v1/67ab805a8249564dd2905ed7/"
 PREVIEW = "--preview" in sys.argv          # explicit index.html links, for previews
 OUT = ROOT / ("preview" if PREVIEW else "dist")
 
+import hashlib
+CSS_VERSION = hashlib.md5((ROOT / "static/style.css").read_bytes()).hexdigest()[:8]  # new styles always load
+
 site = json.loads((ROOT / "content/site.json").read_text())
 data = json.loads((ROOT / "content/projects.json").read_text())
 projects = data["projects"]
@@ -82,7 +85,7 @@ def page(title, body, root, description=None, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}static/style.css">
+<link rel="stylesheet" href="{root}static/style.css?v={CSS_VERSION}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
