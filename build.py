@@ -263,13 +263,14 @@ def build_projects():
             extra += f'<p><a class="btn btn-ghost" href="{e(p["flipbook"]["url"])}" rel="noopener" target="_blank">{e(p["flipbook"]["label"])} ↗</a></p>'
         q = quote_block(quotes[p["testimonial"]], "quote-large") if p.get("testimonial") else ""
         nxt = order[(i + 1) % len(order)]
+        prv = order[(i - 1) % len(order)]
         related = by_slug.get(p.get("related", ""))
         rel = f'<p class="related">Related: <a href="{link(root, "work/" + related["slug"] + "/")}">{e(related["title"])}</a></p>' if related else ""
         body = f"""<article class="project{' case-study' if p.get('case_study') else ''}">
   <div class="wrap">
     <div class="project-body">
       <div class="ph-top">
-        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><a class="crumb-next" href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}">{e(nxt['title'])} →</a></p>
+        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><span class="crumb-pn"><a href="{link(root, 'work/' + prv['slug'] + '/')}" aria-label="Previous project: {e(prv['title'])}">← {e(prv['title'])}</a><span class="crumb-bar" aria-hidden="true"></span><a href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}">{e(nxt['title'])} →</a></span></p>
         <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
         <h1>{e(p['title'])}</h1>
         <p class="lead">{e(p['summary'])}</p>

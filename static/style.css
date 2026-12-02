@@ -436,3 +436,7 @@ html.lb-open { overflow: hidden; }
 .lb.lb-logo.zoomed .lb-stage { display: flex; padding: 0; }
 .lb.lb-logo.zoomed .lb-frame { max-width: none; cursor: grab; }
 .lb.lb-logo.zoomed .lb-frame .lb-img { max-width: 58%; max-height: 58%; width: 58%; }
+/* Previous | Next project, grouped on the right */
+.crumb-pn { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.crumb-pn a { text-decoration: none; font-weight: 500; }
+.crumb-bar { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); }
