@@ -643,3 +643,13 @@ main p:has(> .btn) { margin-top: 32px; }
 /* contact page portrait: same square and orange strip as the About photo */
 .contact-photo { display: block; width: 100%; max-width: 340px; aspect-ratio: 1 / 1; object-fit: cover; object-position: 45% 30%;
   border-radius: var(--radius); border-left: 7px solid var(--accent-bright); margin-top: 32px; }
+
+/* phones: on the Contact page the portrait comes right after the title, before the text */
+@media (max-width: 980px) {
+  .contact-text { display: flex; flex-direction: column; }
+  .contact-more { display: contents; }
+  .contact-text h1 { order: 0; }
+  .contact-photo { order: 1; margin: 0 0 24px; }
+  .contact-text .lead { order: 2; margin-top: 0; }
+  .contact-more p { order: 3; }
+}
