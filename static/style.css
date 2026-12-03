@@ -707,3 +707,11 @@ main p:has(> .btn) { margin-top: 32px; }
 /* logos are now see-through files, so no blending is needed (iPhone Safari ignored it in the zoom viewer) */
 .card-img.fit-contain img, .shot.fit-contain img, .lb.lb-logo .lb-frame .lb-img { mix-blend-mode: normal; }
 .lb.lb-logo .lb-frame, .lb.lb-logo .lb-img { background: transparent; }
+
+/* phones: logos centered — the picture column always spans the full screen width,
+   and the "Case study" label gets matching space below so the logo stays in the middle */
+@media (max-width: 640px) {
+  .shots { width: calc(100% + 32px); }
+  .shot.fit-contain { width: 100%; }
+  .card-img.fit-contain:has(.badge) { padding-bottom: 48px; }
+}
