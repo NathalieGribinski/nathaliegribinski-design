@@ -163,29 +163,3 @@
   }, { passive: true });
 })();
 
-/* Previous | Next: when a name wraps onto two lines, shrink its box to the text,
-   so the line between the two names stays close to both */
-(function () {
-  var links = document.querySelectorAll('.crumb-pn a');
-  if (!links.length) return;
-  function fit() {
-    links.forEach(function (a) {
-      a.style.width = '';
-      var r = document.createRange(); r.selectNodeContents(a);
-      var rects = r.getClientRects();
-      var lines = {};
-      for (var k = 0; k < rects.length; k++) {
-        var q = rects[k]; if (!q.width) continue;
-        var t = Math.round(q.top), L = lines[t] || (lines[t] = [Infinity, -Infinity]);
-        L[0] = Math.min(L[0], q.left); L[1] = Math.max(L[1], q.right);
-      }
-      var keys = Object.keys(lines);
-      if (keys.length < 2) return; // one line: nothing to do
-      var w = 0; keys.forEach(function (t) { w = Math.max(w, lines[t][1] - lines[t][0]); });
-      a.style.width = Math.ceil(w) + 1 + 'px';
-    });
-  }
-  fit();
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-})();
