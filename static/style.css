@@ -793,3 +793,6 @@ main p:has(> .btn) { margin-top: 32px; }
   .shot.overlap .ov-1:hover { transform: rotate(3deg); }
   .shot.overlap .ov-2:hover { transform: rotate(-4deg); }
 }
+
+/* Work, About and Contact: page title 50px closer to the menu (phones keep at least 24px) */
+.page-head { padding-top: max(24px, calc(clamp(48px, 8vw, 96px) - 50px)); }
