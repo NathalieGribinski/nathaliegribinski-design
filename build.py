@@ -226,7 +226,8 @@ def card(p, root, size="normal"):
 
 
 def quote_block(t, cls=""):
-    return f"""<figure class="quote {cls}">
+    title = f'\n  <h3 class="quote-title">{e(t["title"])}</h3>' if t.get("title") else ""
+    return f"""<figure class="quote {cls}">{title}
   <blockquote><p>“{e(t['quote'])}”</p></blockquote>
   <figcaption><strong>{e(t['name'])}</strong><span>{e(t['role'])}</span></figcaption>
 </figure>"""
