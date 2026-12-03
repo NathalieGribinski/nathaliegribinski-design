@@ -106,7 +106,7 @@
   }
 
   imgs.forEach(function (im, n) {
-    var fig = im.closest('.shot');
+    var fig = im.closest('.shot.overlap') ? im : im.closest('.shot'); // layered shirts: each one opens on its own
     fig.tabIndex = 0;
     fig.setAttribute('role', 'button');
     fig.setAttribute('aria-label', 'Enlarge picture: ' + (im.alt || (n + 1)));

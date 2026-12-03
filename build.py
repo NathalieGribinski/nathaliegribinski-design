@@ -347,6 +347,15 @@ def build_projects():
                 )
                 n += 2
                 continue
+            if im.get("overlap"):
+                # pictures marked "overlap" (e.g. T-shirts) are layered in one staggered composition
+                group = []
+                while n < len(ims) and ims[n].get("overlap"):
+                    g = ims[n]
+                    group.append(f'<img class="ov-{len(group) + 1}" src="{img_url(g["src"], root, 2000, True)}" data-full="{img_url(g["src"], root, 3000, True)}" alt="{e(g["alt"])}" loading="lazy">')
+                    n += 1
+                figs.append(f'<figure class="shot overlap overlap-{len(group)}">{"".join(group)}</figure>')
+                continue
             # logo projects: the logo sits on its white square; other pictures (T-shirts, stationery, photos)
             # are shown on their own and fill the picture column
             cls = (fit if n == 0 else "")

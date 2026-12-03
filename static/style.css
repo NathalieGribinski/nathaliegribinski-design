@@ -764,3 +764,32 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* phones: Contact title on one line */
 @media (max-width: 640px) { .contact-text h1 { font-size: min(1.6rem, 6.4vw); white-space: nowrap; } }
+
+/* T-shirts: two shirts layered, the second one stepping forward and to the right */
+.shot.overlap { position: relative; display: block; aspect-ratio: 5 / 4; width: 100%; max-width: 760px; cursor: default; }
+.shot.overlap img { position: absolute; width: 66%; height: auto; max-width: none; max-height: none; cursor: zoom-in;
+  filter: drop-shadow(0 2px 3px rgba(35, 32, 29, .16)) drop-shadow(0 12px 22px rgba(35, 32, 29, .14));
+  transition: transform .35s ease; }
+.shot.overlap .ov-1 { left: 0; top: 0; transform: rotate(-5deg); z-index: 1; }
+.shot.overlap .ov-2 { right: 0; bottom: 0; transform: rotate(4deg); z-index: 2; }
+.shot.overlap .ov-1:hover { transform: rotate(-5deg) translateY(-6px); z-index: 3; }
+.shot.overlap .ov-2:hover { transform: rotate(4deg) translateY(-6px); }
+@media (max-width: 640px) {
+  .shot.overlap { width: 100%; padding: 0 12px; aspect-ratio: 1 / 1; }
+  .shot.overlap img { width: 74%; max-height: none; }
+  .shot.overlap .ov-1 { left: 4px; top: 4px; }
+  .shot.overlap .ov-2 { right: 4px; bottom: 4px; }
+}
+/* the wordmark shirt (with the banner under it) in front, bottom right; the figure shirt behind, top left */
+.shot.overlap .ov-1 { left: auto; top: auto; right: 0; bottom: 0; transform: rotate(4deg); z-index: 2; }
+.shot.overlap .ov-2 { right: auto; bottom: auto; left: 0; top: 0; transform: rotate(-5deg); z-index: 1; }
+.shot.overlap .ov-1:hover { transform: rotate(4deg) translateY(-6px); }
+.shot.overlap .ov-2:hover { transform: rotate(-5deg) translateY(-6px); z-index: 3; }
+@media (max-width: 640px) {
+  .shot.overlap { aspect-ratio: 1 / 1.02; }
+  .shot.overlap img { width: 70%; }
+  .shot.overlap .ov-1 { right: 14px; bottom: 6px; transform: rotate(3deg); }
+  .shot.overlap .ov-2 { left: 14px; top: 6px; transform: rotate(-4deg); }
+  .shot.overlap .ov-1:hover { transform: rotate(3deg); }
+  .shot.overlap .ov-2:hover { transform: rotate(-4deg); }
+}
