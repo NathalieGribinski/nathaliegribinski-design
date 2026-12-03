@@ -671,3 +671,16 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* contact: portrait right under the gray line, email and details underneath */
 @media (min-width: 981px) { .contact-photo { margin: 6px 0 28px; } }
+
+/* phones: logos fill their white box. The box hugs the logo with a small margin
+   instead of being a tall square with the logo small in the middle (desktop unchanged) */
+@media (max-width: 640px) {
+  .card-img.fit-contain, .shot.fit-contain {
+    aspect-ratio: auto; width: 100%; max-width: none; height: auto; padding: 28px 22px;
+    display: flex; align-items: center; justify-content: center; }
+  .card-img.fit-contain:has(.badge) { padding-top: 56px; }
+  .shots { width: 100%; }
+  .card-img.fit-contain img, .card-img.fit-contain img[style],
+  .shot.fit-contain img, .shot.fit-contain img[style] {
+    width: auto !important; height: auto; max-width: 100%; max-height: 280px; object-fit: contain; }
+}
