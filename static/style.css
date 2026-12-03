@@ -764,3 +764,6 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* phones: Contact title on one line */
 @media (max-width: 640px) { .contact-text h1 { font-size: min(1.6rem, 6.4vw); white-space: nowrap; } }
+
+/* Work, About and Contact: page title 50px closer to the menu (phones keep at least 24px) */
+.page-head { padding-top: max(24px, calc(clamp(48px, 8vw, 96px) - 50px)); }
