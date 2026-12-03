@@ -767,3 +767,6 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* Work, About and Contact: page title 50px closer to the menu (phones keep at least 24px) */
 .page-head { padding-top: max(24px, calc(clamp(48px, 8vw, 96px) - 50px)); }
+
+/* phones and tablets: the title block always spans the full width, so Previous | Next ends at the right margin */
+@media (max-width: 980px) { .ph-top { align-self: stretch; width: 100%; } }
