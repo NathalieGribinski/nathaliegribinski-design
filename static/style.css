@@ -745,3 +745,19 @@ main p:has(> .btn) { margin-top: 32px; }
   .quote blockquote p, .quote-large blockquote p { line-height: 1.4; }
   .service .service-list li { margin-bottom: 3px; }
 }
+
+/* phones: project names are back; a long name wraps onto two lines, everything stays on one row */
+@media (max-width: 640px) {
+  .pn-name { display: inline; }
+  .pn-short { display: none; }
+  .ph-top .crumbs { white-space: normal; align-items: flex-start; gap: 14px; font-size: 15px; line-height: 1.2; }
+  .ph-top .crumbs > a { flex: none; }
+  .crumb-pn { flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; }
+  .crumb-pn a { flex: 1 1 0; min-width: 0; }
+  .crumb-pn a:first-child { text-align: right; }
+  .crumb-bar { flex: none; align-self: stretch; height: auto; }
+}
+@media (max-width: 640px) {
+  .crumb-pn { align-items: flex-start; margin-left: auto; }
+  .crumb-pn a { flex: 0 1 auto; }
+}
