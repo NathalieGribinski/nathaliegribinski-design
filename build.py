@@ -76,6 +76,24 @@ def logo_style(src, width, max_h):
     return f' style="width:{wf * 100:.1f}%"'
 
 
+
+def pn_lines(name, limit=15):
+    """Project name for Previous | Next, with fixed line breaks for phones:
+    names longer than `limit` letters are split into balanced lines (the breaks only show on phones)."""
+    words = name.split()
+    if len(name) <= limit or len(words) < 2:
+        return e(name)
+    n = -(-len(name) // limit)
+    best = None
+    from itertools import combinations
+    for cuts in combinations(range(1, len(words)), min(n, len(words)) - 1):
+        parts = [" ".join(words[a:b]) for a, b in zip((0,) + cuts, cuts + (len(words),))]
+        score = max(len(x) for x in parts)
+        if best is None or score < best[0]:
+            best = (score, parts)
+    return ' <br class="pn-br">'.join(e(x) for x in best[1])
+
+
 def link(root, path):
     """Link to a folder page, e.g. link(root, 'work/') -> '../work/'."""
     if PREVIEW and (path == "" or path.endswith("/")):
@@ -368,7 +386,7 @@ def build_projects():
   <div class="wrap">
     <div class="project-body">
       <div class="ph-top">
-        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><span class="crumb-pn"><a href="{link(root, 'work/' + prv['slug'] + '/')}" aria-label="Previous project: {e(prv['title'])}">← <span class="pn-name">{e(prv['title'])}</span><span class="pn-short">Previous</span></a><span class="crumb-bar" aria-hidden="true"></span><a href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}"><span class="pn-name">{e(nxt['title'])}</span><span class="pn-short">Next</span> →</a></span></p>
+        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><span class="crumb-pn"><a href="{link(root, 'work/' + prv['slug'] + '/')}" aria-label="Previous project: {e(prv['title'])}">← <span class="pn-name">{pn_lines(prv['title'])}</span><span class="pn-short">Previous</span></a><span class="crumb-bar" aria-hidden="true"></span><a href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}"><span class="pn-name">{pn_lines(nxt['title'])}</span><span class="pn-short">Next</span> →</a></span></p>
         <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
         <h1>{e(p['title'])}</h1>
         <p class="lead">{e(p['summary'])}</p>

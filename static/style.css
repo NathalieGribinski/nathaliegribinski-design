@@ -773,3 +773,19 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* phones: a Next name that wraps onto two lines stays flush with the right margin */
 @media (max-width: 640px) { .crumb-pn a:last-child { text-align: right; } }
+
+/* Previous | Next (final): fixed line breaks chosen by the build, shown only on phones.
+   Each name's box is exactly as wide as its longest line, so the group stays tight and ends at the right margin. */
+.pn-br { display: none; }
+@media (max-width: 640px) {
+  .pn-br { display: inline; }
+  .ph-top .crumbs { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.2; }
+  .ph-top .crumbs > a { flex: none; white-space: nowrap; }
+  .crumb-pn { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin-left: auto; flex: none; }
+  .crumb-pn a { flex: none; white-space: nowrap; width: auto; }
+  .crumb-pn a:first-child { text-align: right; }
+  .crumb-pn a:last-child { text-align: left; }
+  .crumb-bar { flex: none; width: 2px; height: auto; align-self: stretch; }
+}
+@media (max-width: 380px) { .ph-top .crumbs { font-size: 14px; gap: 10px; } .crumb-pn { gap: 8px; } }
+@media (max-width: 365px) { .ph-top .crumbs { font-size: 13px; } }
