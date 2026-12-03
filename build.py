@@ -432,9 +432,10 @@ def build_contact():
       <h1>Let's talk about your project</h1>
       <p class="lead">Tell me a little about what you need, and we can take it from there.</p>
       <div class="contact-more">
-        <p>My email: <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>.</p>
-        <p>Based in {e(site['location'])}, working with clients anywhere.</p>
         <a class="portrait-link" href="{link(root, 'about/#me')}" aria-label="About Nathalie"><img class="contact-photo" id="me" src="{img_url('a7e42cad-local/nathalie-portrait.jpg', root, 1000)}" alt="Nathalie Gribinski" loading="lazy"></a>
+        <p>My email: <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>.</p>
+        {f'<p>My phone: <a href="tel:+1{site["phone"].replace(" ", "")}">{e(site["phone"])}</a></p>' if site.get("phone") else ''}
+        <p>Based in {e(site['location'])}, working with clients anywhere.</p>
       </div>
     </div>
     <form class="form" id="start" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">

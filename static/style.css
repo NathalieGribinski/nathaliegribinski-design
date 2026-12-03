@@ -668,3 +668,6 @@ main p:has(> .btn) { margin-top: 32px; }
   background: var(--accent); color: #fff; font: 700 15px/1 var(--font); text-decoration: none; letter-spacing: -.02em; padding-bottom: 1px; flex: none; }
 .nav a.nav-in:hover, .nav a.nav-in:focus-visible { background: #8f380b; color: #fff; }
 @media (max-width: 980px) { .nav a.nav-in { width: 28px; height: 28px; font-size: 13px; } }
+
+/* contact: portrait right under the gray line, email and details underneath */
+@media (min-width: 981px) { .contact-photo { margin: 6px 0 28px; } }
