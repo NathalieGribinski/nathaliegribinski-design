@@ -761,3 +761,6 @@ main p:has(> .btn) { margin-top: 32px; }
   .crumb-pn { align-items: flex-start; margin-left: auto; }
   .crumb-pn a { flex: 0 1 auto; }
 }
+
+/* phones: Contact title on one line */
+@media (max-width: 640px) { .contact-text h1 { font-size: min(1.6rem, 6.4vw); white-space: nowrap; } }
