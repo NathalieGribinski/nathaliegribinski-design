@@ -829,3 +829,7 @@ main p:has(> .btn) { margin-top: 32px; }
 /* testimonial cards: the short title above each quote (as on the old site) */
 .quote .quote-title { font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin: 0 0 10px; color: var(--ink); }
 .quote-large .quote-title { font-size: 1.25rem; }
+
+/* phones: more room under the menu row (About, Work, Contact...) before the bottom of the menu bar.
+   25px on the page = 75 pixels on an iPhone screenshot */
+@media (max-width: 640px) { .header-inner { padding-bottom: 25px; } }
