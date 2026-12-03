@@ -818,3 +818,10 @@ main p:has(> .btn) { margin-top: 32px; }
 }
 @media (max-width: 380px) { .ph-top .crumbs { font-size: 14px; gap: 10px; } .crumb-pn { gap: 8px; } }
 @media (max-width: 365px) { .ph-top .crumbs { font-size: 13px; } }
+
+/* touch screens: a tapped project card does not stay orange when you come back to the page
+   (phones keep the "hover" state on the last card tapped) */
+@media (hover: none) {
+  .card:hover h3 { color: inherit; }
+  .card:hover .card-img img { transform: none; }
+}
