@@ -796,3 +796,7 @@ main p:has(> .btn) { margin-top: 32px; }
   .card:hover h3 { color: inherit; }
   .card:hover .card-img img { transform: none; }
 }
+
+/* testimonial cards: the short title above each quote (as on the old site) */
+.quote .quote-title { font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin: 0 0 10px; color: var(--ink); }
+.quote-large .quote-title { font-size: 1.25rem; }
