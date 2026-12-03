@@ -804,3 +804,10 @@ main p:has(> .btn) { margin-top: 32px; }
 /* phones: more room under the menu row (About, Work, Contact...) before the bottom of the menu bar.
    25px on the page = 75 pixels on an iPhone screenshot */
 @media (max-width: 640px) { .header-inner { padding-bottom: 25px; } }
+
+/* phones: more space between the title block and the first picture
+   (project pages: under the gray intro line; About and Contact: under the title) */
+@media (max-width: 640px) {
+  .ph-top .lead { margin-bottom: 32px; }
+  .about-text h1, .contact-text h1 { margin-bottom: 24px; }
+}
