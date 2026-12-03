@@ -724,3 +724,24 @@ main p:has(> .btn) { margin-top: 32px; }
   .pn-name { display: none; }
   .pn-short { display: inline; }
 }
+
+/* phones: tighter text — less leading and less space between blocks */
+@media (max-width: 640px) {
+  body { line-height: 1.45; }
+  main p:not(.lead):not(.eyebrow):not(.crumbs):not(.small):not(.flip-hint):not(.lb-count),
+  main li, main dd { line-height: 1.38; }
+  p { margin-bottom: .7em; }
+  .lead, .ph-top .lead, .contact-text .lead { line-height: 1.22; }
+  h1, h2, h3 { line-height: 1.1; margin-bottom: .35em; }
+  .ph-top .crumbs { margin-bottom: 10px; }
+  .ph-top h1 { margin-bottom: .45em; }
+  .ph-top .lead { margin-bottom: 16px; }
+  .eyebrow { margin-bottom: .35em; }
+  .project-text .meta { margin: 0 0 20px; gap: 8px 32px; }
+  .project-text .cs-block h2 { margin: 1.1em 0 .25em; }
+  .project-text .cs-block p { margin-bottom: .45em; }
+  .card-text { padding-top: 10px; }
+  .card-text h3 { margin-bottom: .15em; }
+  .quote blockquote p, .quote-large blockquote p { line-height: 1.4; }
+  .service .service-list li { margin-bottom: 3px; }
+}
