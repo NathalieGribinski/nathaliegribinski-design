@@ -368,7 +368,7 @@ def build_projects():
   <div class="wrap">
     <div class="project-body">
       <div class="ph-top">
-        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><span class="crumb-pn"><a href="{link(root, 'work/' + prv['slug'] + '/')}" aria-label="Previous project: {e(prv['title'])}">← {e(prv['title'])}</a><span class="crumb-bar" aria-hidden="true"></span><a href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}">{e(nxt['title'])} →</a></span></p>
+        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><span class="crumb-pn"><a href="{link(root, 'work/' + prv['slug'] + '/')}" aria-label="Previous project: {e(prv['title'])}">← <span class="pn-name">{e(prv['title'])}</span><span class="pn-short">Previous</span></a><span class="crumb-bar" aria-hidden="true"></span><a href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}"><span class="pn-name">{e(nxt['title'])}</span><span class="pn-short">Next</span> →</a></span></p>
         <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
         <h1>{e(p['title'])}</h1>
         <p class="lead">{e(p['summary'])}</p>

@@ -715,3 +715,12 @@ main p:has(> .btn) { margin-top: 32px; }
   .shot.fit-contain { width: 100%; }
   .card-img.fit-contain:has(.badge) { padding-bottom: 48px; }
 }
+
+/* back link and Previous | Next on one line: on phones the project names become "Previous" and "Next" */
+.pn-short { display: none; }
+@media (max-width: 640px) {
+  .ph-top .crumbs { flex-wrap: nowrap; align-items: center; gap: 12px; white-space: nowrap; }
+  .crumb-pn { flex-wrap: nowrap; gap: 10px; }
+  .pn-name { display: none; }
+  .pn-short { display: inline; }
+}
