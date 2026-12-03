@@ -50,14 +50,15 @@
   function fitSize() {
     if (box.classList.contains('lb-logo') || !dims[i]) return;
     var cs = getComputedStyle(stage);
-    // pictures open at 80% of the room available
-    var W = (stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * 0.8;
-    var H = (stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * 0.8;
+    // pictures open at 80% of the room available; on phones, the full screen width
+    var phone = window.matchMedia('(max-width: 640px)').matches, room = phone ? 1 : 0.8;
+    var W = (stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * room;
+    var H = (stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * room;
     function fitted(d) { var f = Math.min(1, W / d[0], H / d[1]); return [d[0] * f, d[1] * f]; }
     var smallest = Infinity;
     dims.forEach(function (d) { if (d) { var s = fitted(d); smallest = Math.min(smallest, s[0] * s[1]); } });
     var mine = fitted(dims[i]);
-    var k = Math.min(1, Math.sqrt(smallest / (mine[0] * mine[1])));
+    var k = phone ? 1 : Math.min(1, Math.sqrt(smallest / (mine[0] * mine[1])));
     big.style.width = Math.round(mine[0] * k) + 'px';
   }
 

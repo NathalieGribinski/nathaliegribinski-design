@@ -684,3 +684,22 @@ main p:has(> .btn) { margin-top: 32px; }
   .shot.fit-contain img, .shot.fit-contain img[style] {
     width: auto !important; height: auto; max-width: 100%; max-height: 280px; object-fit: contain; }
 }
+
+/* phones: pictures as big as the screen allows
+   - on project pages the pictures run edge to edge
+   - logos sit straight on the beige, no white box (multiply melts the files' own white)
+   - the zoom viewer opens pictures at the full screen width */
+@media (max-width: 640px) {
+  .shots { width: auto; margin-left: -16px; margin-right: -16px; }
+  .shot img { width: 100%; max-height: none; }
+  .shot.card img, .shot.flip { max-width: 100%; }
+  .card-img.fit-contain, .shot.fit-contain { background: transparent; border: 0; border-radius: 0; }
+  .card-img.fit-contain img, .shot.fit-contain img { mix-blend-mode: multiply; }
+  .shot.fit-contain { padding: 8px 16px; }
+  .card-img.fit-contain { padding: 8px 0; }
+  .card-img.fit-contain:has(.badge) { padding-top: 48px; }
+  .lb-stage { padding: 64px 0; }
+  .lb:not(.zoomed) .lb-img { max-width: 100%; max-height: 100%; }
+  .lb.lb-logo:not(.zoomed) .lb-frame { width: 100%; }
+  .lb.lb-logo .lb-frame .lb-img { max-width: 92%; max-height: 92%; }
+}
