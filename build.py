@@ -51,6 +51,9 @@ def img_url(src, root, width=1500, trimmed=False):
     web = f"{stem}-800.webp" if width <= 1000 else f"{stem}.webp"
     if width > 2000 and (ROOT / "images" / "web" / f"{stem}-full.webp").exists():
         web = f"{stem}-full.webp"  # largest copy, for the zoom viewer
+    clear = web[:-5] + "-clear.webp"  # see-through logo copy (scripts/clear_logos.py)
+    if trimmed and (ROOT / "images" / "web" / clear).exists():
+        return f"{root}images/web/{clear}"
     if (ROOT / "images" / "web" / web).exists():
         return f"{root}images/web/{web}"
     if (ROOT / "images" / name).exists():

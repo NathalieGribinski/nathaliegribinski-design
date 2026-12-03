@@ -703,3 +703,7 @@ main p:has(> .btn) { margin-top: 32px; }
   .lb.lb-logo:not(.zoomed) .lb-frame { width: 100%; }
   .lb.lb-logo .lb-frame .lb-img { max-width: 92%; max-height: 92%; }
 }
+
+/* logos are now see-through files, so no blending is needed (iPhone Safari ignored it in the zoom viewer) */
+.card-img.fit-contain img, .shot.fit-contain img, .lb.lb-logo .lb-frame .lb-img { mix-blend-mode: normal; }
+.lb.lb-logo .lb-frame, .lb.lb-logo .lb-img { background: transparent; }
