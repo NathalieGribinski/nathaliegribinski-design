@@ -822,3 +822,6 @@ main p:has(> .btn) { margin-top: 32px; }
   .project-text .meta dd, .project-text p, .project-text li { font-size: 15px; }
   .quote blockquote p { font-size: 15.5px; }
 }
+
+/* About: the intro line "Design is where clarity and feeling come together." in the site orange */
+.about-text .lead { color: var(--accent); }
