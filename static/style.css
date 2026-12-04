@@ -843,3 +843,11 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* phones: Contact title as wide as the text column, still on one line */
 @media (max-width: 640px) { .contact-text h1 { font-size: calc((100vw - 32px) / 12.4); } }
+
+/* phones: body text a bit bigger (13.8px -> 15px) */
+@media (max-width: 640px) {
+  main p:not(.lead):not(.eyebrow):not(.crumbs):not(.small):not(.flip-hint):not(.lb-count),
+  main li, main dd,
+  .project-text .meta dd, .project-text p, .project-text li { font-size: 15px; }
+  .quote blockquote p { font-size: 15.5px; }
+}
