@@ -2,7 +2,8 @@
    Click the large picture to zoom in further; drag or scroll to move around.
    Arrows / swipe move between pictures; Esc, X or a click on the dark area closes. */
 (function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot:not(.flip) img'));
+  // every picture, business cards included (front and back), in page order
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot img'));
   // business cards: click (or Enter / Space) flips the card instead of zooming
   Array.prototype.forEach.call(document.querySelectorAll('.shot.flip'), function (card) {
     function flip() {
@@ -106,6 +107,7 @@
   }
 
   imgs.forEach(function (im, n) {
+    if (im.closest('.shot.flip')) return; // a click on a business card flips it; the arrows in the zoom view still reach it
     var fig = im.closest('.shot');
     fig.tabIndex = 0;
     fig.setAttribute('role', 'button');
