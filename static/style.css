@@ -840,3 +840,6 @@ main p:has(> .btn) { margin-top: 32px; }
   .ph-top .lead { margin-bottom: 32px; }
   .about-text h1, .contact-text h1 { margin-bottom: 24px; }
 }
+
+/* phones: Contact title as wide as the text column, still on one line */
+@media (max-width: 640px) { .contact-text h1 { font-size: calc((100vw - 32px) / 12.4); } }
