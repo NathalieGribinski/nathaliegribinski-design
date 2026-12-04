@@ -825,3 +825,9 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* About: the intro line "Design is where clarity and feeling come together." in the site orange */
 .about-text .lead { color: var(--accent); }
+
+/* phones: business cards stay a card (square with its shadow), with the page margin on both sides,
+   instead of running edge to edge like the photos */
+@media (max-width: 640px) {
+  .shot.flip, .shot.card { margin-left: 16px; margin-right: 16px; max-width: calc(100% - 32px); }
+}
