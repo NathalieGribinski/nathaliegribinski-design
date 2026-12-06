@@ -229,7 +229,7 @@ def quote_block(t, cls=""):
     title = f'\n  <h3 class="quote-title">{e(t["title"])}</h3>' if t.get("title") else ""
     return f"""<figure class="quote {cls}">{title}
   <blockquote><p>“{e(t['quote'])}”</p></blockquote>
-  <figcaption><strong>{e(t['name'])}</strong><span>{e(t['role'])}</span></figcaption>
+  <figcaption><strong>{e(t['name'])}</strong><span>{e(t['role']).rsplit(' ', 1)[0] + '&nbsp;' + e(t['role']).rsplit(' ', 1)[-1] if ' ' in t['role'] else e(t['role'])}</span></figcaption>
 </figure>"""
 
 
@@ -243,7 +243,19 @@ def cta(root):
 </section>"""
 
 
+NO_WIDOW = re.compile(r"(?:(?<=[^\s<>])|(?<=</span>)) ([^\s<>]{1,24})(?=</(?:p|h[1-4]|li|dd|figcaption|blockquote)>)")
+
+
+def no_widows(content):
+    """Glue the last two words of each paragraph, heading, list item and caption together
+    (non-breaking space), so a line never ends with one word alone. Scripts are left as they are."""
+    parts = re.split(r"(<script\b.*?</script>)", content, flags=re.S)
+    return "".join(x if x.startswith("<script") else NO_WIDOW.sub(r"&nbsp;\1", x) for x in parts)
+
+
 def write(path, content):
+    if path.endswith(".html"):
+        content = no_widows(content)
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(content)
