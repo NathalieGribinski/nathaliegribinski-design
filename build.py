@@ -464,7 +464,7 @@ def build_contact():
       <h2>Tell me about your project</h2>
       {'<p class="form-intro">Press Send and your message comes straight to me. No email app needed. I&#8217;ll reply by email or phone, whichever you give me.</p>' if site.get('form_endpoint') else ''}
       <label>Your name<input name="name" autocomplete="name" required></label>
-      <p class="form-hint" id="reach-hint">Leave your email, your phone number, or both.</p>
+      <p class="form-hint" id="reach-hint">Please leave your email, your phone number, or both.</p>
       <div class="row">
         <label>Your email<input name="email" type="email" autocomplete="email" aria-describedby="reach-hint"></label>
         <label>Or your phone<input name="phone" type="tel" autocomplete="tel" aria-describedby="reach-hint"></label>
