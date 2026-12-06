@@ -462,10 +462,12 @@ def build_contact():
     </div>
     <form class="form" id="start" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">
       <h2>Tell me about your project</h2>
-      {'<p class="form-intro">Press Send and your message comes straight to me. No email app needed. I&#8217;ll reply to the email address you give.</p>' if site.get('form_endpoint') else ''}
+      {'<p class="form-intro">Press Send and your message comes straight to me. No email app needed. I&#8217;ll reply by email or phone, whichever you give me.</p>' if site.get('form_endpoint') else ''}
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <p class="form-hint" id="reach-hint">Leave your email, your phone number, or both.</p>
       <div class="row">
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" aria-describedby="reach-hint"></label>
+        <label>Or your phone<input name="phone" type="tel" autocomplete="tel" aria-describedby="reach-hint"></label>
       </div>
       <div class="row">
         <label>What do you need?
@@ -498,7 +500,15 @@ def build_contact():
     document.getElementById('start').addEventListener('submit', function (ev) {{
       ev.preventDefault();
       var f = ev.target, v = function (n) {{ return f.elements[n].value.trim(); }};
-      var body = 'Name: ' + v('name') + '\\nEmail: ' + v('email') + '\\nProject: ' + v('type') +
+      if (!v('email') && !v('phone')) {{
+        var em = f.elements['email'];
+        em.setCustomValidity('Please leave your email or your phone number so I can reply.');
+        em.reportValidity();
+        em.addEventListener('input', function () {{ em.setCustomValidity(''); }}, {{ once: true }});
+        f.elements['phone'].addEventListener('input', function () {{ em.setCustomValidity(''); }}, {{ once: true }});
+        return;
+      }}
+      var body = 'Name: ' + v('name') + '\\nEmail: ' + (v('email') || '-') + '\\nPhone: ' + (v('phone') || '-') + '\\nProject: ' + v('type') +
                  '\\nTiming: ' + (v('when') || '-') + '\\n\\n' + v('message');
       function byEmailApp() {{
         location.href = 'mailto:{e(site['email'])}?subject=' + encodeURIComponent('New project: ' + v('type')) +
@@ -510,6 +520,8 @@ def build_contact():
       var btn = f.querySelector('button[type=submit]'), note = document.getElementById('form-status');
       btn.disabled = true; btn.textContent = 'Sending…';
       var data = new FormData(f);
+      if (!v('email')) data.delete('email');
+      if (!v('phone')) data.delete('phone');
       data.append('_subject', 'New project: ' + v('type'));
       fetch(endpoint, {{ method: 'POST', body: data, headers: {{ 'Accept': 'application/json' }} }})
         .then(function (r) {{ if (!r.ok) throw new Error(r.status); }})
