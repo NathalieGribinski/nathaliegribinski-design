@@ -136,21 +136,69 @@ def abs_img(src, logo=False):
         return u if u.startswith("http") else f"{site['url']}/{u}"
 
 
-def person_ld():
-    """Tells Google who the site belongs to and what she does."""
-    import json as _j
-    d = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": site["name"],
-         "description": site["description"], "url": site["url"], "image": abs_img(site["about"]["portrait"]["src"]),
-         "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US"},
-         "founder": {"@type": "Person", "name": site["name"], "jobTitle": "Graphic designer and illustrator", "sameAs": [site["linkedin"]]}}
-    return '\n<script type="application/ld+json">' + _j.dumps(d) + '</script>'
+def abs_url(src):
+    """Full web address of a picture (for Google)."""
+    u = img_url(src, "", 2000)
+    return u if u.startswith("http") else f"{site['url']}/{u}"
 
 
-def page(title, body, root, description=None, current="", path="", image=None, extra_head="", logo=False):
+def ld(*items):
+    """Facts for Google (structured data), in the format search engines read."""
+    return "".join('\n<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + '</script>'
+                   for d in items)
+
+
+PERSON_ID = site["url"] + "/#nathalie"
+BUSINESS_ID = site["url"] + "/#business"
+
+
+def person():
+    """Who Nathalie is: name, job, city, skills, LinkedIn."""
+    return {"@type": "Person", "@id": PERSON_ID, "name": site["name"], "url": site["url"] + "/about/",
+            "image": abs_img(site["about"]["portrait"]["src"]), "jobTitle": "Graphic designer and illustrator",
+            "email": "mailto:" + site["email"], "sameAs": [site["linkedin"]],
+            "address": {"@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US"},
+            "knowsAbout": ["Graphic design", "Logo design", "Branding", "Brochure design", "Annual report design",
+                           "Advertising design", "Pharmaceutical advertising", "Illustration", "Murals", "Book illustration"],
+            "knowsLanguage": ["English", "French"], "worksFor": {"@id": BUSINESS_ID}}
+
+
+def business():
+    """The design business: what it offers, where, and how to reach it."""
+    d = {"@type": "ProfessionalService", "@id": BUSINESS_ID, "name": site["name"] + " Design",
+         "alternateName": site["name"], "description": site["description"], "url": site["url"] + "/",
+         "image": abs_img(site["about"]["portrait"]["src"]), "logo": abs_img(site["mark"]["src"], logo=True),
+         "email": site["email"], "sameAs": [site["linkedin"]],
+         "address": {"@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US"},
+         "areaServed": [{"@type": "City", "name": "Chicago"}, {"@type": "Country", "name": "United States"}],
+         "founder": {"@id": PERSON_ID},
+         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Graphic design services", "itemListElement": [
+             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["title"].replace("&", "and"), "description": s["text"]}}
+             for s in site["services"]]}}
+    if site.get("phone"):
+        d["telephone"] = "+1 " + site["phone"]
+    return d
+
+
+def breadcrumbs(*steps):
+    """Home > Work > Branding > Project, shown by Google under the page link."""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name, "item": f"{site['url']}/{path}"}
+        for i, (name, path) in enumerate((("Home", ""),) + steps)]}
+
+
+def graph(*items):
+    return {"@context": "https://schema.org", "@graph": list(items)}
+
+
+def page(title, body, root, description=None, current="", path="", image=None, extra_head="", logo=False,
+         full_title=None, image_alt=None, og_type="website", index=True):
     desc = e(description or site["description"])
     url = f"{site['url']}/{path}"
     og_img = e(abs_img(image or site["hero"]["image"]["src"], logo))
-    full_title = e(title + " | " + site["name"] if title else site["name"] + " | " + site["role"].capitalize())
+    og_alt = e(image_alt or site["hero"]["image"]["alt"])
+    full_title = e(full_title or (title + " | " + site["name"] if title else site["name"] + " | Chicago Graphic Designer & Illustrator"))
+    robots = "" if index else '\n<meta name="robots" content="noindex">' 
     here = ' aria-current="page"'
     nav = "".join(
         f'<a href="{link(root, href)}"{here if current == key else ""}>{label}</a>'
@@ -166,12 +214,16 @@ def page(title, body, root, description=None, current="", path="", image=None, e
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{e(site['name'])}">
 <meta property="og:image" content="{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{url}">{extra_head}
+<link rel="canonical" href="{url}">{robots}{extra_head}
 <link rel="icon" href="{img_url(site['mark']['src'], root, 100)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,7 +268,7 @@ def card(p, root, size="normal"):
     fit = " fit-contain" if p["thumb"].get("fit") == "contain" else ""
     badge = '<span class="badge">Case study</span>' if p.get("case_study") else ""
     return f"""<a class="card card-{size}" href="{link(root, 'work/' + p['slug'] + '/')}">
-  <div class="card-img{fit}">{badge}<img src="{img_url(p['thumb']['src'], root, 1000, bool(fit))}"{logo_style(p['thumb']['src'], 0.70, 0.62) if fit else ''} alt="" loading="lazy"></div>
+  <div class="card-img{fit}">{badge}<img src="{img_url(p['thumb']['src'], root, 1000, bool(fit))}"{logo_style(p['thumb']['src'], 0.70, 0.62) if fit else ''} alt="{e(p['title'] + ', ' + p['deliverable'][0].lower() + p['deliverable'][1:])}" loading="lazy"></div>
   <div class="card-text">
     <p class="eyebrow">{e(p['deliverable'])} · {e(p['industry'])}</p>
     <h3>{e(p['title'])}</h3>
@@ -309,7 +361,9 @@ def build_home():
   </div>
 </section>
 {cta(root)}"""
-    write("index.html", page("", body, root, extra_head=person_ld()))
+    site_ld = {"@type": "WebSite", "@id": site["url"] + "/#website", "name": site["name"], "url": site["url"] + "/",
+               "inLanguage": "en", "publisher": {"@id": BUSINESS_ID}}
+    write("index.html", page("", body, root, extra_head=ld(graph(business(), person(), site_ld))))
 
 
 # ---------- Work ----------
@@ -342,7 +396,14 @@ def build_work():
 </section>
 {sections}
 {cta(root)}"""
+    items_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Work",
+                "url": f"{site['url']}/work/", "author": {"@id": PERSON_ID},
+                "mainEntity": {"@type": "ItemList", "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "url": f"{site['url']}/work/{p['slug']}/", "name": p["title"]}
+                    for i, p in enumerate(p for c in categories for p in sorted([x for x in projects if x["category"] == c["id"]], key=grid_key))]}}
     write("work/index.html", page("Work", body, root, current="work", path="work/",
+          full_title="Portfolio: branding, print & illustration | " + site["name"],
+          extra_head=ld(items_ld, breadcrumbs(("Work", "work/"))),
           description="Branding, brochures, annual reports, advertising and illustration by Chicago designer Nathalie Gribinski."))
 
 
@@ -414,8 +475,20 @@ def build_projects():
   </div>
 </article>
 {cta(root)}"""
+        what = p["deliverable"][0].lower() + p["deliverable"][1:]
+        desc = f"{p['title']}: {what} by Chicago graphic designer Nathalie Gribinski. {p['summary']}"
+        if len(desc) > 160:
+            desc = f"{p['title']}: {what} by Nathalie Gribinski. {p['summary']}"
+        url = f"{site['url']}/work/{p['slug']}/"
+        work_ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["title"], "headline": f"{p['title']}: {what}",
+                   "description": p["summary"], "url": url, "genre": p["deliverable"], "about": p["industry"],
+                   "creator": {"@type": "Person", "@id": PERSON_ID, "name": site["name"], "url": site["url"] + "/about/"},
+                   "image": [abs_url(im["src"]) for im in p["images"]][:6] or [abs_img(p["thumb"]["src"])],
+                   "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": f"{site['url']}/work/"}}
         write(f"work/{p['slug']}/index.html", page(p["title"], body, root, current="work", path=f"work/{p['slug']}/", image=p["thumb"]["src"], logo=p["thumb"].get("fit") == "contain",
-              description=f"{p['title']}: {p['deliverable'].lower()} by Nathalie Gribinski. {p['summary']}"))
+              full_title=f"{p['title']}: {what}" + (f" | {site['name']}" if len(p['title'] + what + site['name']) < 60 else ""), image_alt=f"{p['title']}, {what}", og_type="article",
+              extra_head=ld(work_ld, breadcrumbs(("Work", "work/"), (cat["name"], "work/#" + cat["id"]), (p["title"], f"work/{p['slug']}/"))),
+              description=desc))
 
 
 # ---------- About ----------
@@ -450,7 +523,11 @@ def build_about():
   </div>
 </section>
 {cta(root)}"""
+    about_ld = {"@context": "https://schema.org", "@type": "AboutPage", "url": f"{site['url']}/about/",
+                "mainEntity": dict(person(), worksFor=business())}
     write("about/index.html", page("About", body, root, current="about", path="about/", image=site["about"]["portrait"]["src"],
+          full_title=f"About {site['name']} | Chicago graphic designer & illustrator", image_alt=site["about"]["portrait"]["alt"],
+          extra_head=ld(about_ld, breadcrumbs(("About", "about/"))),
           description="Nathalie Gribinski is a Chicago graphic designer and illustrator with 20+ years of experience, originally from Paris."))
 
 
@@ -547,14 +624,19 @@ def build_contact():
     </script>
   </div>
 </section>"""
+    contact_ld = {"@context": "https://schema.org", "@type": "ContactPage", "url": f"{site['url']}/contact/",
+                  "mainEntity": business()}
     write("contact/index.html", page("Contact", body, root, current="contact", path="contact/",
+          full_title=f"Contact {site['name']}, Chicago graphic designer",
+          extra_head=ld(contact_ld, breadcrumbs(("Contact", "contact/"))),
           description="Contact Chicago graphic designer Nathalie Gribinski about branding, print, advertising or illustration."))
 
 
 def build_404():
     write("404.html", page("Page not found", """<section class="page-head"><div class="wrap narrow">
 <h1>Page not found</h1><p class="lead">That page has moved or no longer exists.</p>
-<p><a class="btn" href="/work/">See my work</a></p></div></section>""", "/"))
+<p><a class="btn" href="/work/">See my work</a></p></div></section>""", "/", index=False,
+          description="That page has moved or no longer exists. See the work of Chicago graphic designer Nathalie Gribinski."))
 
 
 def redirect_page(target):
@@ -576,9 +658,16 @@ def build_redirects():
             moves[old] = f"work/{p['slug']}/"
     for old, new in moves.items():
         write(f"{old}/index.html", redirect_page("../" + new))
-    sm = "".join(f"<url><loc>{site['url']}/{u}</loc></url>" for u in
-                 ["", "work/", "about/", "contact/"] + [f"work/{p['slug']}/" for p in projects])
-    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    # sitemap: every page, with its pictures, so Google finds them (also in Google Images)
+    pics = {"": [site["hero"]["image"]["src"]], "about/": [site["about"]["portrait"]["src"]],
+            "work/": [], "contact/": []}
+    for p in projects:
+        pics[f"work/{p['slug']}/"] = [im["src"] for im in p["images"]]
+    sm = "".join(f"\n<url><loc>{site['url']}/{u}</loc>"
+                 + "".join(f"<image:image><image:loc>{e(abs_url(src))}</image:loc></image:image>" for src in srcs)
+                 + "</url>" for u, srcs in pics.items())
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                     f'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{sm}\n</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}/sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")
 
