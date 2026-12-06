@@ -825,3 +825,28 @@ main p:has(> .btn) { margin-top: 32px; }
 
 /* About: the intro line "Design is where clarity and feeling come together." in the site orange */
 .about-text .lead { color: var(--accent); }
+
+/* ===== Review fixes (Dec 2026) ===== */
+.nowrap { white-space: nowrap; }
+
+/* Desktop and tablet: body text easier to read (13.8px -> 15.5px), lines kept to a comfortable length */
+@media (min-width: 641px) {
+  main p:not(.lead):not(.eyebrow):not(.crumbs):not(.small):not(.flip-hint):not(.lb-count),
+  main li, main dd,
+  .project-text .meta dd, .project-text p, .project-text li { font-size: 15.5px; line-height: 1.55; }
+  .about-text p { max-width: 62ch; }
+}
+
+/* Home hero: "Start a project" is the one solid button; "See my work" is outlined */
+.btn.btn-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+.btn.btn-outline:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Business cards: "Tap to flip" on touch screens, "Click to flip" with a mouse */
+.hint-tap { display: none; }
+@media (hover: none) { .hint-click { display: none; } .hint-tap { display: inline; } }
+/* phones: the hint keeps the page margin */
+@media (max-width: 640px) { .flip-hint { padding-left: 16px; } }
+
+/* Contact form: thank-you note after the message is sent */
+.form-status { margin: 14px 0 0; padding: 12px 16px; border-left: 4px solid var(--accent-bright); background: var(--bg); color: var(--ink); font-weight: 500; }
+.form-status:focus { outline: none; }
