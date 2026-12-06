@@ -852,3 +852,7 @@ main p:has(> .btn) { margin-top: 32px; }
 .form-status:focus { outline: none; }
 .form .form-intro { margin: -4px 0 18px; color: var(--muted); }
 .form .form-hint { margin: 4px 0 -4px; color: var(--muted); }
+
+/* No widows anywhere: browsers that support it avoid a lone last word on its own line
+   (the build also glues the last two words of each paragraph and heading together) */
+h1, h2, h3, h4, p:not(.crumbs), li, dd, blockquote, figcaption, .quote figcaption span { text-wrap: pretty; }
