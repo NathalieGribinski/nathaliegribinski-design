@@ -856,3 +856,10 @@ main p:has(> .btn) { margin-top: 32px; }
 /* No widows anywhere: browsers that support it avoid a lone last word on its own line
    (the build also glues the last two words of each paragraph and heading together) */
 h1, h2, h3, h4, p:not(.crumbs), li, dd, blockquote, figcaption, .quote figcaption span { text-wrap: pretty; }
+
+/* Zoom viewer: pictures fill the whole screen (only the room for the arrows and the close button is kept) */
+.lb:not(.lb-logo) .lb-stage { padding: 12px 76px 36px; }
+.lb:not(.lb-logo):not(.zoomed) .lb-img { max-width: 100%; max-height: 100%; }
+@media (max-width: 640px) {
+  .lb:not(.lb-logo) .lb-stage { padding: 64px 0; }
+}
