@@ -264,11 +264,11 @@ def build_home():
   <div class="wrap hero-inner">
     <div class="hero-text">
     <p class="eyebrow">{e(h['eyebrow'])}</p>
-    <h1>{e(h['headline'])}</h1>
+    <h1>{e(h['headline']).replace('hand-drawn', '<span class="nowrap">hand-drawn</span>')}</h1>
     <p class="lead">{e(h['intro'])}</p>
     <div class="actions">
-      <a class="btn" href="{link(root, 'work/')}">See my work</a>
-      <a class="btn btn-ghost" href="{link(root, 'contact/#start')}">Start a project</a>
+      <a class="btn btn-outline" href="{link(root, 'work/')}">See my work</a>
+      <a class="btn" href="{link(root, 'contact/#start')}">Start a project</a>
     </div>
     </div>
     <a class="hero-art" href="{link(root, h['image']['link'])}">
@@ -359,10 +359,10 @@ def build_projects():
             if im["alt"].endswith("business card, front") and nx and nx["alt"].endswith("business card, back"):
                 # business card: front and back in one card that flips when clicked
                 figs.append(
-                    f'<figure class="shot card flip" tabindex="0" role="button" aria-pressed="false" aria-label="{e(im["alt"][:-7])}. Click to flip">'
+                    f'<figure class="shot card flip" tabindex="0" role="button" aria-pressed="false" aria-label="{e(im["alt"][:-7])}. Click or tap to flip">'
                     f'<div class="flip-inner"><img class="flip-front" src="{img_url(im["src"], root, 2000)}" alt="{e(im["alt"])}" loading="lazy">'
                     f'<img class="flip-back" src="{img_url(nx["src"], root, 2000)}" alt="{e(nx["alt"])}" loading="lazy"></div>'
-                    f'<figcaption class="flip-hint">Click to flip ↻</figcaption></figure>'
+                    f'<figcaption class="flip-hint"><span class="hint-click">Click</span><span class="hint-tap">Tap</span> to flip ↻</figcaption></figure>'
                 )
                 n += 2
                 continue
@@ -462,9 +462,10 @@ def build_contact():
     </div>
     <form class="form" id="start" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">
       <h2>Tell me about your project</h2>
+      {'<p class="form-intro">Press Send and your message comes straight to me. No email app needed. I&#8217;ll reply to the email address you give.</p>' if site.get('form_endpoint') else ''}
       <div class="row">
         <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" required></label>
       </div>
       <div class="row">
         <label>What do you need?
@@ -476,7 +477,8 @@ def build_contact():
       </div>
       <label>A few words about the project<textarea name="message" rows="5" placeholder="What it's for, who it's for, and anything you already have (a logo, text, photos)." required></textarea></label>
       <button class="btn" type="submit">Send</button>
-      <p class="small">This opens your email app with your message ready to send. You can also write to <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>{booking}, or connect on <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>.</p>
+      <p class="form-status" id="form-status" role="status" tabindex="-1" hidden></p>
+      <p class="small">{'' if site.get('form_endpoint') else 'This opens your email app with your message ready to send. '}You can also write to <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>{booking}, or connect on <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>.</p>
     </form>
     <script>
     // "Start a project" (top menu and buttons) lands here: bring the form into view and put the cursor in it
@@ -498,8 +500,25 @@ def build_contact():
       var f = ev.target, v = function (n) {{ return f.elements[n].value.trim(); }};
       var body = 'Name: ' + v('name') + '\\nEmail: ' + v('email') + '\\nProject: ' + v('type') +
                  '\\nTiming: ' + (v('when') || '-') + '\\n\\n' + v('message');
-      location.href = 'mailto:{e(site['email'])}?subject=' + encodeURIComponent('New project: ' + v('type')) +
-                      '&body=' + encodeURIComponent(body);
+      function byEmailApp() {{
+        location.href = 'mailto:{e(site['email'])}?subject=' + encodeURIComponent('New project: ' + v('type')) +
+                        '&body=' + encodeURIComponent(body);
+      }}
+      var endpoint = {json.dumps(site.get('form_endpoint', ''))};
+      if (!endpoint) return byEmailApp();
+      // the message goes straight to Nathalie's inbox; if that fails, fall back to the email app
+      var btn = f.querySelector('button[type=submit]'), note = document.getElementById('form-status');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var data = new FormData(f);
+      data.append('_subject', 'New project: ' + v('type'));
+      fetch(endpoint, {{ method: 'POST', body: data, headers: {{ 'Accept': 'application/json' }} }})
+        .then(function (r) {{ if (!r.ok) throw new Error(r.status); }})
+        .then(function () {{
+          f.reset(); btn.textContent = 'Sent';
+          note.textContent = 'Thank you! Your message is on its way, and I\\u2019ll reply soon.';
+          note.hidden = false; note.focus();
+        }})
+        .catch(function () {{ btn.disabled = false; btn.textContent = 'Send'; byEmailApp(); }});
     }});
     </script>
   </div>
