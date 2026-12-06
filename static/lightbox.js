@@ -32,8 +32,7 @@
   var stage = box.querySelector('.lb-stage'), big = box.querySelector('.lb-img'), frame = box.querySelector('.lb-frame');
   var count = box.querySelector('.lb-count'), i = 0, last = null;
 
-  // All pictures of a page open at the same size: each is shown with the same area
-  // as the smallest one, so a big picture never looks bigger than its neighbours.
+  // Each picture opens as large as the screen allows.
   var dims = imgs.map(function () { return null; });
   imgs.forEach(function (im, n) {
     if (im.closest('.fit-contain')) return; // the logo keeps its own white square
@@ -51,16 +50,13 @@
   function fitSize() {
     if (box.classList.contains('lb-logo') || !dims[i]) return;
     var cs = getComputedStyle(stage);
-    // pictures open at 80% of the room available; on phones, the full screen width
-    var phone = window.matchMedia('(max-width: 640px)').matches, room = phone ? 1 : 0.8;
+    // pictures open as large as the screen allows (only the room for the arrows and close button is kept)
+    var room = 1;
     var W = (stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * room;
     var H = (stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * room;
     function fitted(d) { var f = Math.min(1, W / d[0], H / d[1]); return [d[0] * f, d[1] * f]; }
-    var smallest = Infinity;
-    dims.forEach(function (d) { if (d) { var s = fitted(d); smallest = Math.min(smallest, s[0] * s[1]); } });
     var mine = fitted(dims[i]);
-    var k = phone ? 1 : Math.min(1, Math.sqrt(smallest / (mine[0] * mine[1])));
-    big.style.width = Math.round(mine[0] * k) + 'px';
+    big.style.width = Math.round(mine[0]) + 'px';
   }
 
   function show(n) {
