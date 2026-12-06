@@ -462,9 +462,10 @@ def build_contact():
     </div>
     <form class="form" id="start" action="mailto:{e(site['email'])}" method="post" enctype="text/plain">
       <h2>Tell me about your project</h2>
+      {'<p class="form-intro">Press Send and your message comes straight to me. No email app needed. I&#8217;ll reply to the email address you give.</p>' if site.get('form_endpoint') else ''}
       <div class="row">
         <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" required></label>
       </div>
       <div class="row">
         <label>What do you need?

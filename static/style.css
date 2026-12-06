@@ -850,3 +850,4 @@ main p:has(> .btn) { margin-top: 32px; }
 /* Contact form: thank-you note after the message is sent */
 .form-status { margin: 14px 0 0; padding: 12px 16px; border-left: 4px solid var(--accent-bright); background: var(--bg); color: var(--ink); font-weight: 500; }
 .form-status:focus { outline: none; }
+.form .form-intro { margin: -4px 0 18px; color: var(--muted); }
