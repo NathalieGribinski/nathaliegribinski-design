@@ -262,6 +262,7 @@ def page(title, body, root, description=None, current="", path="", image=None, e
     </div>
     <div class="footer-links">
       <a href="mailto:{e(site['email'])}">{e(site['email'])}</a>
+      {f'<a href="tel:+1{site["phone"].replace(" ", "")}">{e(site["phone"])}</a>' if site.get('phone') else ''}
       <a href="{e(site['linkedin'])}" rel="noopener">LinkedIn</a>
     </div>
     <p class="footer-copy">© {year} {e(site['name'])}</p>
