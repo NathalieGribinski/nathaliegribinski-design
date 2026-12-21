@@ -863,3 +863,6 @@ h1, h2, h3, h4, p:not(.crumbs), li, dd, blockquote, figcaption, .quote figcaptio
 @media (max-width: 640px) {
   .lb:not(.lb-logo) .lb-stage { padding: 64px 0; }
 }
+
+/* Category pages: the button of the category you are on is filled in */
+.chips a[aria-current="page"] { background: var(--accent); color: #fff; }

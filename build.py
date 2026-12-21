@@ -382,14 +382,33 @@ def grid_key(p):
     return (not p.get("first"), not p.get("case_study"), p.get("featured") or 99)
 
 
+def in_category(c):
+    """The projects of one category, in the order they are shown."""
+    return sorted([p for p in projects if p["category"] == c["id"]], key=grid_key)
+
+
+def category_chips(root, current=None):
+    """The category buttons; each one opens that category's own page."""
+    here = ' aria-current="page"'
+    return '<nav class="chips" aria-label="Categories">' + "".join(
+        f'<a href="{link(root, "work/" + c["id"] + "/")}"{here if c is current else ""}>{e(c["name"])}</a>'
+        for c in categories) + "</nav>"
+
+
+def collection_ld(name, path, items):
+    """A page that lists projects, described for Google."""
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": name,
+            "url": f"{site['url']}/{path}", "author": {"@id": PERSON_ID},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": f"{site['url']}/work/{p['slug']}/", "name": p["title"]}
+                for i, p in enumerate(items)]}}
+
 
 def build_work():
     root = "../"
-    chips = "".join(f'<a href="#{c["id"]}">{e(c["name"])}</a>' for c in categories)
     sections = ""
     for c in categories:
-        items = [p for p in projects if p["category"] == c["id"]]
-        items.sort(key=grid_key)
+        items = in_category(c)
         sections += f"""<section class="section work-section" id="{c['id']}">
   <div class="wrap">
     <div class="section-head stack"><h2>{e(c['title'])}</h2><p>{e(c['intro'])}</p></div>
@@ -401,20 +420,45 @@ def build_work():
   <div class="wrap">
     <h1>Work</h1>
     <p class="lead">A selection of branding, print, advertising and illustration projects from more than two decades of client work.</p>
-    <nav class="chips" aria-label="Categories">{chips}</nav>
+    {category_chips(root)}
   </div>
 </section>
 {sections}
 {cta(root)}"""
-    items_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Work",
-                "url": f"{site['url']}/work/", "author": {"@id": PERSON_ID},
-                "mainEntity": {"@type": "ItemList", "itemListElement": [
-                    {"@type": "ListItem", "position": i + 1, "url": f"{site['url']}/work/{p['slug']}/", "name": p["title"]}
-                    for i, p in enumerate(p for c in categories for p in sorted([x for x in projects if x["category"] == c["id"]], key=grid_key))]}}
+    items_ld = collection_ld("Work", "work/", [p for c in categories for p in in_category(c)])
     write("work/index.html", page("Work", body, root, current="work", path="work/",
           full_title="Portfolio: branding, print & illustration | " + site["name"],
           extra_head=ld(items_ld, breadcrumbs(("Work", "work/"))),
           description="Branding, brochures, annual reports, advertising and illustration by Chicago designer Nathalie Gribinski."))
+
+
+# ---------- Category pages (work/branding/, work/marketing/...) ----------
+def build_categories():
+    root = "../../"
+    for c in categories:
+        items = in_category(c)
+        path = f"work/{c['id']}/"
+        body = f"""<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{link(root, 'work/')}">← All work</a></p>
+    <h1>{e(c['title'])}</h1>
+    <p class="lead">{e(c['intro'])}</p>
+    {category_chips(root, c)}
+  </div>
+</section>
+<section class="section work-section">
+  <div class="wrap">
+    <div class="grid grid-3 card-grid">{''.join(card(p, root) for p in items)}</div>
+    <p class="to-top-row"><a class="to-top" href="#" aria-label="Back to the top of the page">↑</a></p>
+  </div>
+</section>
+{cta(root)}"""
+        cover = items[0]
+        write(path + "index.html", page(c["title"], body, root, current="work", path=path,
+              image=cover["thumb"]["src"], logo=cover["thumb"].get("fit") == "contain",
+              image_alt=f"{cover['title']}, {cover['deliverable'][0].lower() + cover['deliverable'][1:]}",
+              extra_head=ld(collection_ld(c["title"], path, items), breadcrumbs(("Work", "work/"), (c["name"], path))),
+              description=c["description"]))
 
 
 # ---------- Project pages ----------
@@ -470,7 +514,7 @@ def build_projects():
   <div class="wrap">
     <div class="project-body">
       <div class="ph-top">
-        <p class="crumbs"><a href="{link(root, 'work/#' + cat['id'])}">← {e(cat['name'])}</a><span class="crumb-pn"><a href="{link(root, 'work/' + prv['slug'] + '/')}" aria-label="Previous project: {e(prv['title'])}">← <span class="pn-name">{pn_lines(prv['title'])}</span><span class="pn-short">Previous</span></a><span class="crumb-bar" aria-hidden="true"></span><a href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}"><span class="pn-name">{pn_lines(nxt['title'])}</span><span class="pn-short">Next</span> →</a></span></p>
+        <p class="crumbs"><a href="{link(root, 'work/' + cat['id'] + '/')}">← {e(cat['name'])}</a><span class="crumb-pn"><a href="{link(root, 'work/' + prv['slug'] + '/')}" aria-label="Previous project: {e(prv['title'])}">← <span class="pn-name">{pn_lines(prv['title'])}</span><span class="pn-short">Previous</span></a><span class="crumb-bar" aria-hidden="true"></span><a href="{link(root, 'work/' + nxt['slug'] + '/')}" aria-label="Next project: {e(nxt['title'])}"><span class="pn-name">{pn_lines(nxt['title'])}</span><span class="pn-short">Next</span> →</a></span></p>
         <p class="eyebrow">{'Case study · ' if p.get('case_study') else ''}{e(p['deliverable'])}</p>
         <h1>{e(p['title'])}</h1>
         <p class="lead">{e(p['summary'])}</p>
@@ -494,10 +538,10 @@ def build_projects():
                    "description": p["summary"], "url": url, "genre": p["deliverable"], "about": p["industry"],
                    "creator": {"@type": "Person", "@id": PERSON_ID, "name": site["name"], "url": site["url"] + "/about/"},
                    "image": [abs_url(im["src"]) for im in p["images"]][:6] or [abs_img(p["thumb"]["src"])],
-                   "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": f"{site['url']}/work/"}}
+                   "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": f"{site['url']}/work/{cat['id']}/"}}
         write(f"work/{p['slug']}/index.html", page(p["title"], body, root, current="work", path=f"work/{p['slug']}/", image=p["thumb"]["src"], logo=p["thumb"].get("fit") == "contain",
               full_title=f"{p['title']}: {what}" + (f" | {site['name']}" if len(p['title'] + what + site['name']) < 60 else ""), image_alt=f"{p['title']}, {what}", og_type="article",
-              extra_head=ld(work_ld, breadcrumbs(("Work", "work/"), (cat["name"], "work/#" + cat["id"]), (p["title"], f"work/{p['slug']}/"))),
+              extra_head=ld(work_ld, breadcrumbs(("Work", "work/"), (cat["name"], f"work/{cat['id']}/"), (p["title"], f"work/{p['slug']}/"))),
               description=desc))
 
 
@@ -651,8 +695,8 @@ def redirect_page(target):
 
 def build_redirects():
     """Old Squarespace addresses keep working: each one becomes a tiny page that forwards to the new page."""
-    moves = {"branding": "work/#branding", "marketing": "work/#marketing",
-             "advertisingnew": "work/#advertising", "illustrations": "work/#illustration",
+    moves = {"branding": "work/branding/", "marketing": "work/marketing/",
+             "advertisingnew": "work/advertising/", "illustrations": "work/illustration/",
              "testimonials": "about/#testimonials"}
     for old in ["new-page-1-3", "new-page-1-4-2-1", "new-page-3-1", "new-page-1-4", "new-page-5-1", "new-page-96-1"]:
         moves[old] = "work/"  # broken links from the old home page carousel
@@ -664,6 +708,8 @@ def build_redirects():
     # sitemap: every page, with its pictures, so Google finds them (also in Google Images)
     pics = {"": [site["hero"]["image"]["src"]], "about/": [site["about"]["portrait"]["src"]],
             "work/": [], "contact/": []}
+    for c in categories:
+        pics[f"work/{c['id']}/"] = []
     for p in projects:
         pics[f"work/{p['slug']}/"] = [im["src"] for im in p["images"]]
     sm = "".join(f"\n<url><loc>{site['url']}/{u}</loc>"
@@ -689,5 +735,5 @@ if __name__ == "__main__":
                 shutil.copy2(f, OUT / "images" / f.name)
         if web.exists():
             shutil.copytree(web, OUT / "images" / "web")
-    build_home(); build_work(); build_projects(); build_about(); build_contact(); build_404(); build_redirects()
+    build_home(); build_work(); build_categories(); build_projects(); build_about(); build_contact(); build_404(); build_redirects()
     print(f"Built {len(projects)} projects into {OUT.name}/")
