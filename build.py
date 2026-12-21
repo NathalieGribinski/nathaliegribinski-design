@@ -25,6 +25,15 @@ import hashlib
 JS_VERSION = hashlib.md5((ROOT / "static/lightbox.js").read_bytes()).hexdigest()[:8]
 CSS_VERSION = hashlib.md5((ROOT / "static/style.css").read_bytes()).hexdigest()[:8]  # new styles always load
 
+GA_ID = "G-1611D8VTRY"  # Google Analytics (GA4), loaded in the <head> of every page
+GA_TAG = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}');
+</script>"""
+
 site = json.loads((ROOT / "content/site.json").read_text())
 data = json.loads((ROOT / "content/projects.json").read_text())
 projects = data["projects"]
@@ -210,6 +219,7 @@ def page(title, body, root, description=None, current="", path="", image=None, e
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{GA_TAG}
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{full_title}">
