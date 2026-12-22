@@ -27,8 +27,12 @@
     '<button class="lb-btn lb-close" aria-label="Close">×</button>' +
     '<button class="lb-btn lb-prev" aria-label="Previous picture">‹</button>' +
     '<button class="lb-btn lb-next" aria-label="Next picture">›</button>' +
+    '<p class="lb-title"></p>' +
     '<p class="lb-count"></p>';
   document.body.appendChild(box);
+  // the project's name, small, at the top left
+  var h1 = document.querySelector('.ph-top h1');
+  box.querySelector('.lb-title').textContent = h1 ? h1.textContent.trim() : '';
   var stage = box.querySelector('.lb-stage'), big = box.querySelector('.lb-img'), frame = box.querySelector('.lb-frame');
   var count = box.querySelector('.lb-count'), i = 0, last = null;
 
