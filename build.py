@@ -614,6 +614,7 @@ def build_contact():
         <label>Or your phone<input name="phone" type="tel" autocomplete="tel" aria-describedby="reach-hint"></label>
       </div>
       <label>When do you need it?<input name="when" placeholder="e.g. by March, or no rush"></label>
+      <label>Project title<input name="title" placeholder="e.g. Logo for a new bakery"></label>
       <label>A few words about the project<textarea name="message" rows="5" placeholder="What it's for, who it's for, and anything you already have (a logo, text, photos)." required></textarea></label>
       <button class="btn" type="submit">Send</button>
       <p class="form-status" id="form-status" role="status" tabindex="-1" hidden></p>
@@ -646,9 +647,10 @@ def build_contact():
         return;
       }}
       var body = 'Name: ' + v('name') + '\\nEmail: ' + (v('email') || '-') + '\\nPhone: ' + (v('phone') || '-') +
-                 '\\nTiming: ' + (v('when') || '-') + '\\n\\n' + v('message');
+                 '\\nTiming: ' + (v('when') || '-') + '\\nProject title: ' + (v('title') || '-') + '\\n\\n' + v('message');
+      var subject = 'New project from ' + v('name') + (v('title') ? ': ' + v('title') : '');
       function byEmailApp() {{
-        location.href = 'mailto:{e(site['email'])}?subject=' + encodeURIComponent('New project from ' + v('name')) +
+        location.href = 'mailto:{e(site['email'])}?subject=' + encodeURIComponent(subject) +
                         '&body=' + encodeURIComponent(body);
       }}
       var endpoint = {json.dumps(site.get('form_endpoint', ''))};
@@ -659,7 +661,7 @@ def build_contact():
       var data = new FormData(f);
       if (!v('email')) data.delete('email');
       if (!v('phone')) data.delete('phone');
-      data.append('_subject', 'New project from ' + v('name'));
+      data.append('_subject', subject);
       fetch(endpoint, {{ method: 'POST', body: data, headers: {{ 'Accept': 'application/json' }} }})
         .then(function (r) {{ if (!r.ok) throw new Error(r.status); }})
         .then(function () {{
