@@ -43,7 +43,7 @@
       "industry": "Environmental law",
       "case_study": true,
       "featured": 2,
-      "thumb": {"src": "1c5f3175-e181-4bc8-a968-b1cef60ad352/square+to+link.jpg"},
+      "thumb": {"src": "7c1e5a20-local/franzetti-2026-cover.jpg"},
       "summary": "A four-page brochure for a Chicago women-owned environmental law firm.",
       "sections": [
         {"heading": "The client", "text": ["Nijman Franzetti LLP is a Chicago-based, women-owned environmental law boutique. The firm needed a corporate brochure that presented its attorneys, expertise and services with the same care it gives its clients."]},
@@ -52,9 +52,9 @@
         {"heading": "The result", "text": ["A polished marketing piece that communicates the firm's expertise, services and identity at a glance."]}
       ],
       "images": [
-        {"src": "1c5f3175-e181-4bc8-a968-b1cef60ad352/square+to+link.jpg", "alt": "Nijman Franzetti brochure cover featuring the firm's six attorneys and environmental photography"},
-        {"src": "ea51cc2b-6bd1-49e3-9181-5708b2b4fbfa/Franzetti+Brochure3.jpg", "alt": "Nijman Franzetti brochure inside spread"},
-        {"src": "96bd01da-0031-43a3-864b-c4f186c9390b/Franzetti+Brochure4.jpg", "alt": "Nijman Franzetti brochure inside spread"}
+        {"src": "7c1e5a20-local/franzetti-2026-cover.jpg", "alt": "Nijman Franzetti brochure cover featuring the firm's six attorneys and environmental photography"},
+        {"src": "7c1e5a20-local/franzetti-2026-outside.jpg", "alt": "Nijman Franzetti brochure, back and front cover side by side"},
+        {"src": "7c1e5a20-local/franzetti-2026-inside.jpg", "alt": "Nijman Franzetti brochure inside spread with the firm's areas of practice"}
       ]
     },
     {
